@@ -1,68 +1,106 @@
 # Marketplace Services
 
-## Descrição do Projeto
+Protótipo acadêmico de um marketplace de serviços desenvolvido na disciplina de Front-End Frameworks. A proposta de produto é conectar clientes a prestadores de serviços locais, da descoberta até a contratação. A versão atual demonstra interfaces e navegação; não executa contratações, autenticação ou pagamentos reais.
 
-Este projeto é um marketplace de serviços desenvolvido para a disciplina de Front-End Frameworks.
+- [Demonstração documentada](https://marketplace-services-zeta.vercel.app/home)
+- [Design no Figma](https://bit.ly/4nF7iHu)
+- [Histórico do projeto](https://github.com/pethersonzada/marketplace-services/commits/main)
 
-A proposta é conectar clientes a profissionais qualificados de forma rápida e prática, permitindo encontrar soluções para problemas do dia a dia com apenas alguns cliques.
+## Executar localmente
 
-O sistema oferece uma interface de cadastro e login de usuários, perfis detalhados de prestadores de serviços, categorias como Limpeza & Cuidados, Assistência Técnica e Casa & Manutenção, além de telas de cupons, pagamento e agendamento.
+Requisitos: Git, Node.js 22 LTS (Next.js 16 exige pelo menos 20.9) e npm.
 
-## Objetivo
+```bash
+git clone https://github.com/pethersonzada/marketplace-services.git
+cd marketplace-services/Code/marketplace_services_nextjs
+npm ci
+npm run dev
+```
 
-Permitir que clientes encontrem e contratem serviços variados de forma simples, com uma interface intuitiva, responsiva e visualmente agradável.
+Acesse http://localhost:3000. A raiz redireciona para /home.
 
-## Link para o Projeto:
+```bash
+npm run lint
+npm run build
+npm start
+```
 
-Link Encurtado (Figma) - https://bit.ly/4nF7iHu
+Não há banco de dados, servidor externo, chave de API ou variável de ambiente obrigatória nesta versão. Use somente dados fictícios na demonstração.
 
-Link do Site (Vercel) - https://marketplace-services-zeta.vercel.app/home
+## Arquitetura atual
 
-## Requisitos do Sistema
+Next.js 16, React 19, JavaScript/JSX, CSS, canvas-confetti e ESLint 9. O lockfile permite instalar as versões resolvidas pelo projeto.
 
-### Funcionais (RF)
+```mermaid
+flowchart TD
+    U[Navegador] --> R[Next.js App Router]
+    R --> C[Componentes React]
+    C --> D[Dados estáticos e estado local]
+    R --> A[Imagens, fontes e CSS]
+```
 
-- RF001 - Login e Cadastro de clientes e prestadores de serviço.
+```text
+Assets/                            # Recursos originais de design
+Code/marketplace_services_nextjs/
+  public/                          # Recursos usados pela aplicação
+  src/app/                         # Rotas e layouts
+  src/components/                  # Componentes por etapa da jornada
+  src/styles/                      # Estilos
+  package.json
+  package-lock.json
+Marketplace Services.fig
+```
 
-- RF002 - Dashboard inicial com categorias de serviços, destaques e cupons.
+## Estado funcional
 
-- RF003 - Perfis de prestadores de serviço com avaliações, histórico e agenda.
+| Área | Implementação |
+| --- | --- |
+| Home, categorias, menu e rodapé | Interface e navegação |
+| Prestadores e avaliações | Dados estáticos de demonstração; perfis sem identidade persistida |
+| Login e publicação | Fluxos demonstrativos; sem contas ou gravação |
+| Busca e filtros | Campo e botões visuais; sem pesquisa real |
+| Cupons e planos empresariais | Apresentação visual; sem resgate ou assinatura |
+| Checkout e confirmação | Demonstração de jornada, sem pedido persistido |
+| Cartão, boleto e PIX | Métodos ilustrativos, sem cobrança |
+| Agendamento, orçamento, histórico e status | Roadmap |
+| API, autorização e banco | Roadmap |
 
-- RF004 - Busca e filtragem de serviços por categoria, preço e avaliações.
+## Decisões técnicas e trade-offs
 
-- RF005 - Seleção e contratação de serviços com resumo do pedido.
+- App Router e componentes por funcionalidade: separação das etapas da interface sem exigir um backend para o trabalho acadêmico.
+- Estado local do React: baixo custo para demonstrar formulários e navegação; não garante continuidade após recarregar ou entre usuários.
+- CSS próprio: controle sobre o design, com custo de manutenção e duplicação.
+- Dados estáticos: demonstração independente de serviços externos; não comprovam catálogo real nem regras de marketplace.
 
-- RF006 - Pagamento online integrado para finalizar pedidos.
+## Modelo de dados
 
-- RF007 - Cupons e promoções para descontos.
+Não existe schema, ORM ou migration implementado. O seguinte modelo é uma proposta de evolução, não uma descrição do banco atual.
 
-- RF008 - Protótipo navegável: links entre telas, como Login → Dashboard → Perfil → Pagamento.
+```mermaid
+erDiagram
+    USER ||--o| PROVIDER_PROFILE : possui
+    PROVIDER_PROFILE ||--o{ SERVICE : oferece
+    CATEGORY ||--o{ SERVICE : classifica
+    USER ||--o{ SERVICE_REQUEST : solicita
+    SERVICE ||--o{ SERVICE_REQUEST : referencia
+    SERVICE_REQUEST ||--o{ QUOTE : recebe
+    SERVICE_REQUEST ||--o| BOOKING : agenda
+    SERVICE_REQUEST ||--o{ STATUS_EVENT : registra
+    SERVICE_REQUEST ||--o| REVIEW : avalia
+```
 
-### Não Funcionais (RNF)
+Proposta: PostgreSQL, valores monetários em centavos, timestamps em UTC, chaves estrangeiras e restrições de unicidade. Uma solicitação pode receber vários orçamentos, mas aceitar somente um. Agendamentos devem impedir sobreposição de horários do prestador em transação.
 
-- RNF001 - Usabilidade: interface intuitiva e fácil de usar.
+## Roadmap de engenharia
 
-- RNF002 - Responsividade: suporte a diferentes tamanhos de tela.
+1. Tornar a demonstração explícita, centralizar dados e validar a jornada.
+2. Introduzir TypeScript incremental, testes e integração contínua.
+3. Implementar PostgreSQL com migrations, seed fictício e Docker Compose.
+4. Implementar autenticação e autorização por cliente/prestador, catálogo persistente e busca.
+5. Implementar solicitação, orçamento, aceite, agenda e histórico de status; testar concorrência e acesso indevido.
+6. Adicionar contratos de API, logs, testes de integração e E2E.
+7. Integrar pagamentos apenas em sandbox após estabilizar o domínio; não coletar dados de cartão diretamente.
 
-- RNF003 - Acessibilidade: cores e contrastes coerentes, botões legíveis.
+## Limites e contribuição
 
-- RNF004 - Design coerente: identidade visual unificada e agradável.
-
-- RNF005 - Arquitetura da Informação
-
-- RNF006 - O fluxo de navegação do sistema inclui as seguintes telas principais:
-
-  - Tela Inicial / Home
-  - Login / Cadastro
-  - Perfil do Prestador de Serviço
-  - Categorias de Serviços (Limpeza & Cuidados, Assistência Técnica, Casa & Manutenção) 
-  - Cupons e Promoções   
-  - Pagamento / Resumo do Pedido
-
-## Estrutura no Figma
-
-Frame principal: padrão web 1280px.
-
-Wireframes: rascunhos das interfaces.
-
-Protótipo navegável: links entre telas simulando a navegação real do usuário.
+Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico para atribuição das contribuições. O endereço de demonstração está documentado, mas disponibilidade e comportamento do deploy não são garantidos por este README. Não use dados pessoais ou financeiros reais.
