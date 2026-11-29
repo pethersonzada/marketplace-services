@@ -1,24 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categoryName } from "../../lib/catalog.mjs";
-import "../../styles/avatar.css";
-
-export default function ProviderCard({ provider, databaseMode = false }) {
-  return (
-    <Link href={`/profile/${provider.slug}`} className="provider-link" aria-label={provider.name + " - " + provider.profession}>
-      <article className="profile-card">
-        <div className="profile-card-left-side">
-          {provider.avatar ? <Image src={provider.avatar} alt="" width={96} height={96} /> : <span className="provider-placeholder" aria-hidden="true">{provider.name[0]}</span>}
-          <h3>{provider.name}</h3>
-          <p className="profile-card-left-side-func">{provider.profession}</p>
-        </div>
-        <div className="profile-card-right-side">
-          <div className="info-block">
-            <p className="profile-card-label">{databaseMode ? provider.categoryNames.join(', ') : categoryName(provider.category)}</p>
-            <p>{databaseMode ? 'Prestador cadastrado' : 'Perfil demonstrativo'}</p>
-          </div>
-        </div>
-      </article>
-    </Link>
-  );
-}
+import Icon from "../ui/Icon";
+import {categoryName} from "../../lib/catalog.mjs";
+import {money} from "../../lib/demo.mjs";
+export default function ProviderCard({provider,databaseMode=false}){return <Link href={"/profile/"+provider.slug} className="provider-link" aria-label={provider.name+" - "+provider.profession}><article className="provider-card"><div className="provider-top"><span className="provider-avatar">{provider.avatar?<Image src={provider.avatar} alt="" width={64} height={64}/>:<span aria-hidden="true">{provider.name.slice(0,1).toUpperCase()}</span>}</span><span className="status-badge neutral">{databaseMode?"Sob consulta":"Demonstração"}</span></div><div><h3>{provider.name}</h3><p className="provider-profession">{provider.profession}</p></div><div className="tag-row">{(databaseMode?provider.categoryNames:[categoryName(provider.category)]).map(name=><span className="tag" key={name}>{name}</span>)}</div><p className="provider-description">{databaseMode?provider.description:"Perfil ilustrativo do catálogo acadêmico. Consulte a especialidade para conhecer a experiência."}</p><div className="provider-bottom"><div><span className="muted-label">{databaseMode?"Preço base dos serviços listados":"Perfil fictício"}</span><strong>{databaseMode?(provider.minPrice===provider.maxPrice?money(provider.minPrice):money(provider.minPrice)+" – "+money(provider.maxPrice)):"Sem preço publicado"}</strong></div><span className="card-arrow"><Icon name="arrow"/></span></div></article></Link>;}

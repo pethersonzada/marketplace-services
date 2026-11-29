@@ -1,20 +1,3 @@
-import "../../styles/footer.css";
-
-export default function Footer() {
-    return <footer className = "footer">
-        <img className = "imagem-logo" src="/logo/logo-branca.png" alt="" />
-        <img className = "footer-redes-sociais" src="/logo/redes-sociais.png" alt="redes-sociais" /> 
-
-        <ul className = "menu-list-footer">
-            <li><a href="/home">Home</a></li>
-            <li><a href="https://github.com/pethersonzada/marketplace-services/graphs/contributors">Team</a></li>
-            <li><a href="/help">Help</a></li>
-            <li><a href="https://github.com/pethersonzada/marketplace-services">About</a></li>
-            <li><a href="mailto:pethersonzada@gmail.com">Contact</a></li>
-        </ul>
-
-        <p className = "footer-rights" >©2025 | Marketplace Services | Todos os direitos reservados</p>
-
-
-    </footer>;
-}
+import Link from "next/link";
+import Brand from "./Brand";
+export default function Footer(){ return <footer className="site-footer"><div className="shell footer-grid"><div><Brand/><p>Encontre, solicite e acompanhe serviços em um só lugar.</p><small>Projeto acadêmico em evolução.</small></div><div><h3>Explore</h3><Link href="/category">Categorias</Link><Link href="/service-providers">Prestadores</Link><Link href="/provide">Publicar serviço</Link></div><div><h3>Sobre</h3><Link href="/help">Ajuda</Link><a href="https://github.com/pethersonzada/marketplace-services">Código-fonte</a><a href="https://github.com/pethersonzada/marketplace-services/graphs/contributors">Equipe</a></div></div><div className="shell footer-bottom">Marketplace Services · Sem processamento de pagamentos reais.</div></footer>; }

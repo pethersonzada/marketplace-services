@@ -1,20 +1,3 @@
 import { categories } from "../../lib/catalog.mjs";
-import "../../styles/home.css";
-
-export default function SearchForm({ query = "", category = "", showCategory = false, categoryItems = categories }) {
-  return (
-    <form action="/service-providers" method="get" className="input-area">
-      <label htmlFor="catalog-query" className="catalog-label">Buscar prestadores</label>
-      <input id="catalog-query" name="q" type="search" className="home-search-input" maxLength={120} defaultValue={query} placeholder="Nome, profissão ou categoria" />
-      {showCategory ? (
-        <label>Categoria
-          <select name="category" defaultValue={category}>
-            <option value="">Todas</option>
-            {categoryItems.map(item => <option key={item.slug} value={item.slug}>{item.name}</option>)}
-          </select>
-        </label>
-      ) : category ? <input type="hidden" name="category" value={category} /> : null}
-      <button type="submit" className="all-buttons">Buscar</button>
-    </form>
-  );
-}
+import Icon from "../ui/Icon";
+export default function SearchForm({query="",category="",showCategory=false,categoryItems=categories}){return <form action="/service-providers" method="get" className={"search-form"+(showCategory?" filter-form":"")}><div className="search-field"><label htmlFor="catalog-query" className="catalog-label">Buscar prestadores</label><div className="search-control"><Icon name="search"/><input id="catalog-query" name="q" type="search" className="home-search-input" maxLength={120} defaultValue={query} placeholder="Serviço, profissional ou categoria"/></div></div>{showCategory?<label className="filter-category">Categoria<select name="category" defaultValue={category}><option value="">Todas</option>{categoryItems.map(item=><option key={item.slug} value={item.slug}>{item.name}</option>)}</select></label>:category?<input type="hidden" name="category" value={category}/>:null}<button type="submit" className="all-buttons">Buscar <Icon name="arrow" size={17}/></button></form>;}

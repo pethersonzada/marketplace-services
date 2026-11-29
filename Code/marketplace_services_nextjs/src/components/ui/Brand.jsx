@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Brand() { return <Link href="/home" className="brand" aria-label="Marketplace Services, início"><span className="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 17V7l8 5 8-5v10M4 7l8-4 8 4M12 12v9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg></span><span>marketplace<span className="brand-sub">services</span></span></Link>; }

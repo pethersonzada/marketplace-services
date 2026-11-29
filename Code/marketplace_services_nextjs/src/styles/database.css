@@ -1,16 +1,1 @@
-.database-panel { width: min(92%, 650px); margin: 32px auto; padding: 24px; background: white; border-radius: 16px; box-sizing: border-box; }
-.database-form { display: grid; gap: 14px; }
-.database-form label { display: grid; gap: 5px; }
-.database-form input, .database-form select, .database-form textarea { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #73839a; border-radius: 8px; font: inherit; }
-.database-form textarea { min-height: 100px; resize: vertical; }
-.database-form .all-buttons { width: auto; min-width: 110px; padding: 0 20px; }
-.database-form button:disabled { opacity: .6; cursor: wait; }
-.database-panel [role="alert"] { color: #9b1c1c; }
-.database-panel [role="status"] a, .database-panel p a { color: #0b4f9c; text-decoration: underline; }
-.database-secondary { margin-top: 16px; border: 0; color: #0b4f9c; background: transparent; text-decoration: underline; cursor: pointer; font: inherit; }
-.session-menu { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; }
-.provider-placeholder { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: #e3eaf4; color: #173966; font-size: 28px; }
-.service-list { display: grid; gap: 12px; padding: 0; list-style: none; }
-.service-list li { border: 1px solid #d1d5db; padding: 16px; border-radius: 10px; }
-.catalog-pagination { display: flex; justify-content: center; gap: 16px; margin: 20px; }
-.catalog-pagination a { text-decoration: underline; color: #0b4f9c; }
+/* Estilos consolidados em global.css (design system). */

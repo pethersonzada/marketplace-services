@@ -1,18 +1,6 @@
 import Link from "next/link";
+import Icon from "../ui/Icon";
 import ProviderCard from "./ProviderCard";
 import SearchForm from "./SearchForm";
-import { searchProviders } from "../../lib/catalog.mjs";
-import "../../styles/database.css";
-export default function AvatarProviders({ query = "", category = "", databaseMode = false, records, categoryItems, page = 1, hasNext = false }) {
-  const results = databaseMode ? records : searchProviders({ query, category });
-  function pageUrl(number) { return "/service-providers?" + new URLSearchParams({ q: query, category, page: String(number) }); }
-  return (
-    <section>
-      <div className="how-it-works-container"><h1>{databaseMode ? "Catálogo de prestadores" : "Catálogo demonstrativo de prestadores"}</h1></div>
-      <SearchForm query={query} category={category} showCategory categoryItems={categoryItems} />
-      <p role="status">{results.length} {results.length === 1 ? "prestador encontrado" : "prestadores encontrados"} {databaseMode ? "nesta página." : "no catálogo fictício."}</p>
-      {results.length ? <div className="profile-card-container">{results.map(provider => <ProviderCard key={provider.slug} provider={provider} databaseMode={databaseMode} />)}</div> : <p>Nenhum prestador encontrado. <Link href="/service-providers">Limpar filtros</Link></p>}
-      {databaseMode && <nav className="catalog-pagination" aria-label="Paginação">{page > 1 && <Link href={pageUrl(page - 1)}>Página anterior</Link>}{hasNext && <Link href={pageUrl(page + 1)}>Próxima página</Link>}</nav>}
-    </section>
-  );
-}
+import {searchProviders} from "../../lib/catalog.mjs";
+export default function AvatarProviders({query="",category="",databaseMode=false,records,categoryItems,page=1,hasNext=false}){const results=databaseMode?records:searchProviders({query,category});function pageUrl(number){return "/service-providers?"+new URLSearchParams({q:query,category,page:String(number)});}return <section className="shell page-section"><div className="breadcrumb"><Link href="/home">Início</Link><span>/</span><span>Catálogo</span></div><span className="eyebrow">ENCONTRE SEU PROFISSIONAL</span><h1>{databaseMode?"Catálogo de prestadores":"Catálogo demonstrativo de prestadores"}</h1><p className="page-intro">Combine filtros para encontrar a especialidade que você precisa.</p><div className="filter-panel"><SearchForm query={query} category={category} showCategory categoryItems={categoryItems}/></div><div className="results-bar"><p role="status">{results.length} {results.length===1?"prestador encontrado":"prestadores encontrados"} {databaseMode?"nesta página.":"no catálogo fictício."}</p>{(query||category)&&<Link href="/service-providers" className="text-link">Limpar filtros</Link>}</div>{results.length?<div className="profile-card-container">{results.map(provider=><ProviderCard key={provider.slug} provider={provider} databaseMode={databaseMode}/>)}</div>:<div className="empty-state"><span className="category-icon"><Icon name="search" size={28}/></span><h2>Nenhum prestador encontrado.</h2><p>Tente outro termo ou uma categoria diferente.</p>{!(query||category)&&<Link href="/service-providers" className="button-secondary">Limpar filtros</Link>}</div>}{databaseMode&&<nav className="catalog-pagination" aria-label="Paginação">{page>1&&<Link className="button-secondary" href={pageUrl(page-1)}>Página anterior</Link>}<span>Página {page}</span>{hasNext&&<Link className="button-secondary" href={pageUrl(page+1)}>Próxima página</Link>}</nav>}</section>;}

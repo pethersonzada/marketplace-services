@@ -1,21 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import SessionMenu from "./SessionMenu";
+import Brand from "./Brand";
+import Icon from "./Icon";
 import { isDatabaseMode } from "../../lib/mode";
-import "../../styles/menu.css";
-import "../../styles/database.css";
 export default function Title() {
-  const databaseMode = isDatabaseMode();
-  return (
-    <nav className="menu">
-      <Link href="/home"><Image className="imagem-logo" src="/logo/logo-azul.png" alt="Logo" width={150} height={50} /></Link>
-      <ul className="menu-list">
-        <li><Link href="/provide">Quero Prestar Serviços</Link></li>
-        <li><Link href="/category">Categoria de Serviços</Link></li>
-        {!databaseMode && <li><Link href="/enterprise">Para Empresas</Link></li>}
-        <li><Link href="/help">Ajuda</Link></li>
-      </ul>
-      <div className="menu-actions">{databaseMode ? <SessionMenu /> : <Link href="/login" className="all-buttons">Entrar</Link>}</div>
-    </nav>
-  );
+ const databaseMode = isDatabaseMode();
+ return <header className="site-header"><nav className="nav-inner" aria-label="Navegação principal"><Brand/><form action="/service-providers" method="get" className="header-search"><label className="sr-only" htmlFor="header-query">Busca rápida no catálogo</label><input id="header-query" name="q" type="search" placeholder="Buscar serviços" maxLength={120}/><button type="submit" aria-label="Pesquisar no catálogo"><Icon name="search" size={18}/></button></form><div className="nav-links"><Link href="/category">Categoria de Serviços</Link><Link href="/provide">Quero Prestar Serviços</Link></div><div className="nav-account">{databaseMode ? <SessionMenu/> : <Link href="/login" className="all-buttons">Entrar</Link>}</div><details className="nav-more"><summary aria-label="Mais opções de navegação"><Icon name="menu"/><span>Menu</span></summary><div className="nav-popover"><Link href="/service-providers">Explorar catálogo</Link><Link href="/help">Ajuda</Link>{!databaseMode && <><Link href="/enterprise">Para Empresas</Link><Link href="/coupon">Cupons demonstrativos</Link></>}</div></details></nav></header>;
 }

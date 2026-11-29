@@ -1,11 +1,4 @@
+import Link from "next/link";
 import SearchForm from "../service-providers/SearchForm";
-import "../../styles/home.css";
-export default function Main({ databaseMode = false }) {
-  return (
-    <div className="main-content">
-      <div className="main-title"><h1>Tudo para facilitar o seu serviço!</h1></div>
-      <div className="subtitle"><h3>{databaseMode ? 'Encontre serviços por nome, profissão ou categoria.' : 'Explore o catálogo demonstrativo por nome, profissão ou categoria.'}</h3></div>
-      <SearchForm />
-    </div>
-  );
-}
+import Icon from "../ui/Icon";
+export default function Main({databaseMode=false}) { return <section className="hero shell"><div className="hero-content"><span className="eyebrow"><span className="tiny-dot"/> SERVIÇOS, SEM COMPLICAÇÃO</span><h1>Encontre o profissional <span>certo para você.</span></h1><p>{databaseMode?"Explore serviços publicados, solicite orçamentos e acompanhe cada etapa em um só lugar.":"Explore profissionais de exemplo e conheça a experiência de solicitar um serviço."}</p><SearchForm/><div className="hero-suggestions"><span>Explore:</span><Link href="/service-providers?category=informatica">Informática</Link><Link href="/service-providers?category=reformas">Reformas</Link><Link href="/service-providers?category=limpeza">Limpeza</Link></div></div><div className="hero-art" aria-hidden="true"><div className="art-orbit"/><div className="art-card art-card-main"><span className="art-icon"><Icon name="briefcase" size={32}/></span><span className="art-kicker">SEU PRÓXIMO SERVIÇO</span><strong>Da ideia à solução.</strong><div className="art-line"/><div className="art-line short"/><div className="art-action"><Icon name="check"/> Orçamento, agenda e histórico</div></div><div className="art-card art-card-top"><Icon name="message"/> <span>Solicite um orçamento</span></div><div className="art-card art-card-bottom"><Icon name="calendar"/> <span>Organize seu horário</span></div></div></section>; }

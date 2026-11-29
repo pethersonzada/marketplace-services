@@ -1,5 +1,1 @@
-.request-panel { max-width: 780px; margin: 32px auto; padding: 24px; background: white; color: #172b42; border-radius: 12px; overflow-wrap: anywhere; }
-.request-panel form, .request-panel label { display: grid; gap: 8px; } .request-panel form { gap: 16px; margin: 16px 0; }
-.request-panel input,.request-panel textarea,.request-panel select { width: 100%; padding: 10px; border: 1px solid #8b9bab; border-radius: 6px; font: inherit; box-sizing: border-box; }
-.request-panel textarea { min-height: 96px; } .request-panel button { background: #174c80; color: white; padding: 10px 14px; border: 0; border-radius: 6px; cursor: pointer; font: inherit; margin: 6px 8px 6px 0; } .request-panel button:disabled { opacity: .5; cursor: not-allowed; }
-.request-panel fieldset { min-width: 0; margin: 16px 0; border: 1px solid #ccd7e1; border-radius: 8px; padding: 16px; } .request-panel a { color: #174c80; text-decoration: underline; } .request-panel [role=alert] { color: #922222; } .request-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } @media(max-width: 600px) { .request-panel { margin: 12px; padding: 16px; } }
+/* Estilos consolidados em global.css (design system). */
