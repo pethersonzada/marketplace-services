@@ -9,7 +9,7 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: Code/marketplace_services_nextjs
@@ -40,10 +40,19 @@ jobs:
             sleep 1
           done
           BASE_URL=http://127.0.0.1:3000 npm run test:browser
+          BASE_URL=http://127.0.0.1:3000 npm run test:browser:ui
+      - name: Publicar capturas do modo demo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interface-demo
+          path: /tmp/marketplace-ui
+          if-no-files-found: ignore
+          retention-days: 7
 
   database:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       POSTGRES_PASSWORD: ci_local_only
       DATABASE_URL: postgresql://marketplace:ci_local_only@127.0.0.1:5432/marketplace?schema=public
@@ -84,6 +93,15 @@ jobs:
           npm run test:api
           npm run test:browser:db
           npm run test:browser:domain
+          npm run test:browser:ui
+      - name: Publicar capturas do modo database
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interface-database
+          path: /tmp/marketplace-ui
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Limpar banco efêmero
         if: always()
         run: docker compose -f ../../docker-compose.yml down -v

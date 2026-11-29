@@ -166,3 +166,9 @@ Os testes de integração incluem tentativas concorrentes reais com Promise.all,
 - O CI testa unitários, banco, endpoints, fluxo demonstrativo e fluxo de contratação em Chromium. Com o servidor database rodando, execute `npm run test:api`, `npm run test:browser:db` e `npm run test:browser:domain` contra banco de desenvolvimento descartável: os testes criam registros fictícios.
 
 A issue #11 permanece aberta para validar deploy e atualizar o portfólio com evidências. Não há pagamento real, integração externa ou ambiente de produção verificado.
+
+## Interface e design system
+
+A interface foi reconstruída com tokens CSS, Inter via next/font/google, componentes reutilizáveis, navegação responsiva, cards com dados persistidos, dashboard e timeline da contratação. O modo demo continua explícito. Consulte [Design System](docs/design-system.md).
+
+O CI mantém os testes anteriores e executa `npm run test:browser:ui` nos dois modos; as capturas de 360 e 1440 px são publicadas como artefatos interface-demo e interface-database. Testes de contraste verificam pares de tokens, não certificam conformidade WCAG completa. O build necessita acesso às fontes Google para next/font/google.
