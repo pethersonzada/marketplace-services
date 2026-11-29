@@ -9,7 +9,7 @@ const output=process.env.UI_ARTIFACTS||"/tmp/marketplace-ui";
 await mkdir(output,{recursive:true});
 const routes=["/home","/category","/service-providers","/login","/provide","/checkout","/payment","/finished","/help","/enterprise","/coupon","/technical-assistance","/service-providers?category=limpeza&q=nao-existe-123"];
 const dimensions=[360,390,768,1024,1440];
-function luminance(hex){const values=hex.replace("#","").match(/.{2}/g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return values[0]*.2126+values[1]*.7152+values[2]*.0722;}
+function luminance(hex){let raw=hex.trim().replace(/^#/,"");if(raw.length===3)raw=raw.split("").map(v=>v+v).join("");assert.match(raw,/^[0-9a-f]{6}$/i,"Token de cor inválido: "+hex);const values=raw.match(/.{2}/g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return values[0]*.2126+values[1]*.7152+values[2]*.0722;}
 function contrast(a,b){const values=[luminance(a),luminance(b)].sort((a,b)=>b-a);return(values[0]+.05)/(values[1]+.05);}
 async function checkPage(page,path,width){
  const response=await page.goto(base+path,{waitUntil:"networkidle"});assert.equal(response.status(),200,path);
