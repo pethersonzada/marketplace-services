@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
@@ -21,6 +21,9 @@ jobs:
           cache: npm
           cache-dependency-path: Code/marketplace_services_nextjs/package-lock.json
       - run: npm ci
+      - name: Auditoria de dependências (diagnóstico)
+        run: npm audit --json > /tmp/marketplace-audit.json; result=$?; cat /tmp/marketplace-audit.json; exit "$result"
+        continue-on-error: true
       - run: npm run lint
       - run: npm test
       - run: npm run build

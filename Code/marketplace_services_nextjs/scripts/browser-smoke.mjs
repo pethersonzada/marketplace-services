@@ -22,7 +22,25 @@ try {
     await page.goto(base + "/cleaning-and-care");
     await page.getByRole("link", { name: "Ver prestadores da categoria" }).click();
     await page.getByText("Nenhum prestador encontrado.", { exact: false }).waitFor();
+    await page.goto(base + "/login");
+    await page.getByRole("button", { name: "Entrar na demonstração" }).click();
+    await page.waitForURL("**/home");
+    await page.goto(base + "/checkout");
+    await page.getByText(/R\$\s*80,00/).waitFor();
+    await page.getByRole("link", { name: "Continuar simulação" }).click();
+    await page.getByText(/R\$\s*80,00/).waitFor();
+    await page.getByRole("radio", { name: "PIX" }).check();
+    await page.getByRole("button", { name: "Concluir demonstração" }).click();
+    await page.getByRole("heading", { name: "Demonstração concluída" }).waitFor();
+    await page.goto(base + "/provide");
+    await page.getByLabel("Título do Serviço").fill("Reparo de exemplo");
+    await page.getByLabel("Categoria").selectOption("Informática");
+    await page.getByLabel("Descrição").fill("Serviço fictício para teste");
+    await page.getByLabel("Preço Base (R$)").fill("80.50");
+    await page.getByLabel("Tempo Médio").fill("2 horas");
+    await page.getByRole("button", { name: "Validar demonstração" }).click();
+    await page.getByRole("status").filter({ hasText: "Nenhum serviço foi publicado" }).waitFor();
     await page.close();
   }
-  console.log("Navegação do catálogo validada em desktop e mobile.");
+  console.log("Navegação do catálogo e jornada demonstrativa validadas em desktop e mobile.");
 } finally { await browser.close(); }
