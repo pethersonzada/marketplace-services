@@ -59,9 +59,9 @@ Marketplace Services.fig
 | Área | Implementação |
 | --- | --- |
 | Home, categorias, menu e rodapé | Interface e navegação |
-| Prestadores e avaliações | Dados estáticos de demonstração; perfis sem identidade persistida |
+| Prestadores e avaliações | Catálogo centralizado de exemplos, busca por nome/profissão/categoria e perfis por slug; sem identidade persistida |
 | Login e publicação | Fluxos demonstrativos; sem contas ou gravação |
-| Busca e filtros | Campo e botões visuais; sem pesquisa real |
+| Busca e filtros | Busca e filtros funcionais sobre catálogo fictício; sem consulta a banco |
 | Cupons e planos empresariais | Apresentação visual; sem resgate ou assinatura |
 | Checkout e confirmação | Demonstração de jornada, sem pedido persistido |
 | Cartão, boleto e PIX | Métodos ilustrativos, sem coleta de cartão ou cobrança |
@@ -77,7 +77,7 @@ Marketplace Services.fig
 
 ## Verificação de qualidade
 
-Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Ainda não há testes de integração ou de navegador.
+Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Há smoke tests de navegação do catálogo em Chromium desktop e mobile; consulte o resultado do workflow. Ainda não há testes de integração com banco.
 
 ## Modelo de dados
 
@@ -100,7 +100,7 @@ Proposta: PostgreSQL, valores monetários em centavos, timestamps em UTC, chaves
 
 ## Roadmap de engenharia
 
-1. Ampliar a centralização de dados para catálogo e perfis; testar a jornada no navegador. O resumo de pedido e a validação de rascunho já possuem testes unitários.
+1. Catálogo centralizado, busca e perfis por slug; ampliar a verificação visual e auditar dependências.
 2. Introduzir TypeScript incremental, ampliar testes e acompanhar o workflow de integração contínua.
 3. Implementar PostgreSQL com migrations, seed fictício e Docker Compose.
 4. Implementar autenticação e autorização por cliente/prestador, catálogo persistente e busca.
@@ -111,3 +111,10 @@ Proposta: PostgreSQL, valores monetários em centavos, timestamps em UTC, chaves
 ## Limites e contribuição
 
 Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico para atribuição das contribuições. O endereço de demonstração está documentado, mas disponibilidade e comportamento do deploy não são garantidos por este README. Não use dados pessoais ou financeiros reais.
+
+## Backlog de evolução
+
+- P0: [catálogo e perfis #4](https://github.com/pethersonzada/marketplace-services/issues/4), [segurança e navegador #5](https://github.com/pethersonzada/marketplace-services/issues/5).
+- P1: [banco e Docker #6](https://github.com/pethersonzada/marketplace-services/issues/6), [auth e catálogo persistente #7](https://github.com/pethersonzada/marketplace-services/issues/7).
+- P2: [solicitações e orçamentos #8](https://github.com/pethersonzada/marketplace-services/issues/8), [agenda e avaliações #9](https://github.com/pethersonzada/marketplace-services/issues/9).
+- P3: [testes e CI #10](https://github.com/pethersonzada/marketplace-services/issues/10), [OpenAPI e observabilidade #11](https://github.com/pethersonzada/marketplace-services/issues/11).

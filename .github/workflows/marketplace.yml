@@ -1,18 +1,15 @@
 name: Verificação do Marketplace
-
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: Code/marketplace_services_nextjs
@@ -26,6 +23,18 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
-        if: ${{ !cancelled() }}
       - run: npm run build
-        if: ${{ !cancelled() }}
+      - name: Instalar navegador para smoke test
+        run: |
+          npm install --prefix "$RUNNER_TEMP/marketplace-browser" --no-audit --no-fund --save-exact playwright@1.56.1
+          "$RUNNER_TEMP/marketplace-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verificar navegação em desktop e mobile
+        run: |
+          cp scripts/browser-smoke.mjs "$RUNNER_TEMP/marketplace-browser/browser-smoke.mjs"
+          npm start -- --hostname 127.0.0.1 > /tmp/marketplace-next.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true; cat /tmp/marketplace-next.log' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/home >/dev/null; then break; fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:3000 node "$RUNNER_TEMP/marketplace-browser/browser-smoke.mjs"

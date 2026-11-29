@@ -1,46 +1,14 @@
+import Link from "next/link";
+import { categories } from "../../lib/catalog.mjs";
 import "../../styles/category.css";
-
 export default function Category() {
-    return (
-        <div className="category-container">
-
-            <h2 className="category-title">Categorias de Serviço</h2>
-            <p className="category-subtitle">Escolha uma categoria para explorar profissionais disponíveis.</p>
-
-            <div className="category-grid">
-
-                <div className="category-card">
-                    <div className="category-icon">💻</div>
-                    <p className="category-name">Informática</p>
-                </div>
-
-                <div className="category-card">
-                    <div className="category-icon">🛠️</div>
-                    <p className="category-name">Reformas</p>
-                </div>
-
-                <div className="category-card">
-                    <div className="category-icon">🎨</div>
-                    <p className="category-name">Design & Arte</p>
-                </div>
-
-                <div className="category-card">
-                    <div className="category-icon">🧹</div>
-                    <p className="category-name">Limpeza</p>
-                </div>
-
-                <div className="category-card">
-                    <div className="category-icon">📚</div>
-                    <p className="category-name">Aulas & Treinamentos</p>
-                </div>
-
-                <div className="category-card">
-                    <div className="category-icon">👨‍🍳</div>
-                    <p className="category-name">Culinária</p>
-                </div>
-
-            </div>
-
-        </div>
-    );
+  return (
+    <section className="category-container">
+      <h1 className="category-title">Categorias de Serviço</h1>
+      <p className="category-subtitle">Explore os prestadores de exemplo por categoria.</p>
+      <div className="category-grid">
+        {categories.map(item => <Link key={item.slug} className="category-card" href={`/service-providers?category=${item.slug}`}><span className="category-name">{item.name}</span></Link>)}
+      </div>
+    </section>
+  );
 }
