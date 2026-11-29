@@ -177,6 +177,9 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido"
+          },
           "500": {
             "description": "Erro interno",
             "headers": {
@@ -532,6 +535,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Limite de requisições excedido"
           },
           "500": {
             "description": "Erro interno",
@@ -1035,6 +1041,9 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido"
+          },
           "500": {
             "description": "Erro interno",
             "headers": {
@@ -1497,6 +1506,9 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido"
+          },
           "500": {
             "description": "Erro interno",
             "headers": {
@@ -1901,6 +1913,9 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido"
+          },
           "500": {
             "description": "Erro interno",
             "headers": {
@@ -2108,6 +2123,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Limite de requisições excedido"
           },
           "500": {
             "description": "Erro interno",
@@ -2356,6 +2374,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Limite de requisições excedido"
           },
           "500": {
             "description": "Erro interno",
@@ -2618,6 +2639,9 @@
               }
             }
           },
+          "429": {
+            "description": "Limite de requisições excedido"
+          },
           "500": {
             "description": "Erro interno",
             "headers": {
@@ -2878,6 +2902,9 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Limite de requisições excedido"
           },
           "500": {
             "description": "Erro interno",
