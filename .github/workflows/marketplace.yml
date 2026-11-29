@@ -72,7 +72,8 @@ jobs:
       - run: npm run db:seed
       - run: npm run test:db
       - run: npm run build
-      - name: Testar endpoints com banco real
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Testar endpoints e interface com banco real
         run: |
           npm start -- --hostname 127.0.0.1 > /tmp/marketplace-api.log 2>&1 &
           trap 'kill $! 2>/dev/null || true; cat /tmp/marketplace-api.log' EXIT
@@ -81,6 +82,7 @@ jobs:
             sleep 1
           done
           npm run test:api
+          npm run test:browser:db
       - name: Limpar banco efêmero
         if: always()
         run: docker compose -f ../../docker-compose.yml down -v

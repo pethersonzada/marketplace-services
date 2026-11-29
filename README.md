@@ -1,6 +1,6 @@
 # Marketplace Services
 
-Protótipo acadêmico de um marketplace de serviços desenvolvido na disciplina de Front-End Frameworks. A proposta de produto é conectar clientes a prestadores de serviços locais, da descoberta até a contratação. A versão atual demonstra interfaces e navegação; não executa contratações, autenticação ou pagamentos reais.
+Protótipo acadêmico de um marketplace de serviços desenvolvido na disciplina de Front-End Frameworks. A proposta de produto é conectar clientes a prestadores de serviços locais, da descoberta até a contratação. A versão atual mantém um modo demonstrativo e um modo PostgreSQL para autenticação, catálogo e publicação de serviços. Solicitações, orçamentos, agendamentos e pagamentos reais ainda estão no roadmap.
 
 - [Demonstração documentada](https://marketplace-services-zeta.vercel.app/home)
 - [Design no Figma](https://bit.ly/4nF7iHu)
@@ -26,7 +26,7 @@ npm run build
 npm start
 ```
 
-O frontend demonstrativo não exige banco. A API de autenticação e catálogo usa PostgreSQL quando MARKETPLACE_MODE=database; as telas ainda estão em integração na issue #7. Use somente dados fictícios na demonstração.
+O frontend demonstrativo não exige banco. A API de autenticação e catálogo usa PostgreSQL quando MARKETPLACE_MODE=database; as telas de login, cadastro, publicação, busca e perfil foram conectadas à persistência. Consulte os resultados do CI. Use somente dados fictícios na demonstração.
 
 ## Arquitetura atual
 
@@ -59,14 +59,14 @@ Marketplace Services.fig
 | Área | Implementação |
 | --- | --- |
 | Home, categorias, menu e rodapé | Interface e navegação |
-| Prestadores e avaliações | Catálogo centralizado de exemplos, busca por nome/profissão/categoria e perfis por slug; sem identidade persistida |
-| Login e publicação | Fluxos demonstrativos; sem contas ou gravação |
-| Busca e filtros | Busca e filtros funcionais sobre catálogo fictício; sem consulta a banco |
+| Prestadores e avaliações | Catálogo fictício no modo demo; perfis e serviços PostgreSQL no modo database; avaliações reais pendentes |
+| Login e publicação | Cadastro, login, sessão revogável e publicação persistente no modo database; demonstração sem credenciais no modo demo |
+| Busca e filtros | Busca e filtros sobre catálogo fictício ou sobre PostgreSQL com unaccent e parâmetros SQL |
 | Cupons e planos empresariais | Apresentação visual; sem resgate ou assinatura |
 | Checkout e confirmação | Demonstração de jornada, sem pedido persistido |
 | Cartão, boleto e PIX | Métodos ilustrativos, sem coleta de cartão ou cobrança |
 | Agendamento, orçamento, histórico e status | Roadmap |
-| API, autorização e banco | Roadmap |
+| API, autorização e banco | Prisma, PostgreSQL, Zod, sessão e autorização por papel; ciclo de contratação pendente |
 
 ## Decisões técnicas e trade-offs
 
@@ -141,10 +141,12 @@ npm run db:seed
 npm run test:db
 ```
 
-Seed idempotente: contas e serviços de exemplo com e-mails example.invalid; senhas recebem hash scrypt com salt independente. O seed não altera senhas existentes. As restrições SQL da migration incluem preço/duração positivos, nota 1–5, aceite único e exclusão de intervalos sobrepostos por prestador via btree_gist. A API já possui endpoints para cadastro, login, logout, sessão, categorias, publicação e consulta de serviços. A integração das telas está pendente na issue #7.
+Seed idempotente: contas e serviços de exemplo com e-mails example.invalid; senhas recebem hash scrypt com salt independente. O seed não altera senhas existentes. As restrições SQL da migration incluem preço/duração positivos, nota 1–5, aceite único e exclusão de intervalos sobrepostos por prestador via btree_gist. A API já possui endpoints para cadastro, login, logout, sessão, categorias, publicação e consulta de serviços. As telas correspondentes consomem a API ou os mesmos módulos de consulta no servidor.
 
 Para parar o banco sem apagar dados: `docker compose --env-file .env -f ../../docker-compose.yml down`. A opção `-v` apaga o volume e é usada apenas no CI efêmero.
 
-## API em integração (P1)
+## API e interface persistente (P1)
 
 Configure MARKETPLACE_MODE=database e APP_ORIGIN=http://localhost:3000 no ambiente local para ativar a API. Sem essa configuração, o modo demonstrativo continua disponível e os endpoints retornam 503. As mutações exigem Origin correspondente, entradas validadas com Zod e sessão revogável em cookie HttpOnly/SameSite=Lax (Secure em HTTPS). Login usa scrypt, token aleatório de sessão armazenado apenas como hash e limite de cinco tentativas por e-mail a cada 15 minutos. Não há verificação de e-mail, recuperação de senha ou limitação global por IP; antes de expor cadastro/login ao público, adicione proteção de abuso no proxy. Os testes de endpoints usam banco isolado e não comprovam deploy público.
+
+O modo database não utiliza os perfis estáticos como fallback. Páginas de catálogo consultam PostgreSQL e o perfil desconhecido retorna 404. O checkout continua demonstrativo e não é apresentado como contratação no perfil persistente. A CI executa testes de endpoints e smoke test real de cadastro, publicação, busca e logout no navegador. Consulte as evidências antes de considerar o deploy pronto.

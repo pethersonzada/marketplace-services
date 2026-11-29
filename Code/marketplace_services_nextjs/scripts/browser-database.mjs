@@ -1,0 +1,42 @@
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { chromium } from "playwright";
+const browser = await chromium.launch({ headless: true });
+const base = process.env.API_BASE_URL || "http://127.0.0.1:3000";
+const suffix = randomUUID();
+const name = "Prestador navegador " + suffix;
+const service = "Reparo navegador " + suffix;
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+page.setDefaultTimeout(15000);
+try {
+  await page.goto(base + "/login");
+  await page.getByRole("button", { name: "Criar minha conta" }).click();
+  await page.getByLabel("Nome", { exact: true }).fill(name);
+  await page.getByLabel("E-mail").fill("browser-" + suffix + "@example.invalid");
+  await page.getByLabel("Senha", { exact: true }).fill("senha-navegador-ficticia");
+  await page.getByLabel("Tipo de conta").selectOption("PROVIDER");
+  await page.getByLabel("Profissão").fill("Técnica de informática");
+  await page.getByRole("button", { name: "Cadastrar" }).click();
+  await page.waitForURL("**/home");
+  await page.getByRole("link", { name: "Quero Prestar Serviços" }).click();
+  await page.getByLabel("Título do serviço").fill(service);
+  await page.getByLabel("Categoria").selectOption("informatica");
+  await page.getByLabel("Descrição").fill("Serviço de integração pelo navegador.");
+  await page.getByLabel("Preço base (R$)").fill("89.90");
+  await page.getByLabel("Duração (minutos)").fill("60");
+  await page.getByRole("button", { name: "Publicar", exact: true }).click();
+  await page.getByRole("status").filter({ hasText: "Serviço publicado" }).waitFor();
+  await page.getByRole("link", { name: "Ver meu perfil" }).click();
+  await page.getByRole("heading", { name: service }).waitFor();
+  await page.goto(base + "/home");
+  await page.getByRole("searchbox", { name: "Buscar prestadores" }).fill(name);
+  await page.getByRole("button", { name: "Buscar", exact: true }).click();
+  await page.getByRole("link", { name: new RegExp(name) }).waitFor();
+  await page.getByRole("button", { name: "Sair" }).click();
+  await page.waitForURL("**/home");
+  const response = await page.request.get(base + "/api/auth/session");
+  assert.equal((await response.json()).user, null);
+  console.log("Cadastro, publicação, busca, perfil e logout validados no navegador com PostgreSQL.");
+} catch (error) {
+  console.error("Falha no fluxo persistente", page.url(), (await page.locator("body").innerText()).slice(0, 2500)); throw error;
+} finally { await browser.close(); }

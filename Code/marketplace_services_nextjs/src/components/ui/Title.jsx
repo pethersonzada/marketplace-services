@@ -1,29 +1,21 @@
+import Link from "next/link";
+import Image from "next/image";
+import SessionMenu from "./SessionMenu";
+import { isDatabaseMode } from "../../lib/mode";
 import "../../styles/menu.css";
-
+import "../../styles/database.css";
 export default function Title() {
+  const databaseMode = isDatabaseMode();
   return (
     <nav className="menu">
-
-      <a href="/home">
-      <img className="imagem-logo" src="/logo/logo-azul.png" alt="Logo" />
-      </a>
-
+      <Link href="/home"><Image className="imagem-logo" src="/logo/logo-azul.png" alt="Logo" width={150} height={50} /></Link>
       <ul className="menu-list">
-        <li><a href="/provide">Quero Prestar Serviços</a></li>
-        <li><a href="/category">Categoria de Serviços</a></li>
-        <li><a href="/enterprise">Para Empresas</a></li>
-        <li><a href="/help">Ajuda</a></li>
+        <li><Link href="/provide">Quero Prestar Serviços</Link></li>
+        <li><Link href="/category">Categoria de Serviços</Link></li>
+        {!databaseMode && <li><Link href="/enterprise">Para Empresas</Link></li>}
+        <li><Link href="/help">Ajuda</Link></li>
       </ul>
-
-      <div className="menu-actions">
-
-        <a href="/login">
-          <button className="all-buttons">
-            Entrar
-          </button>
-        </a>
-        
-      </div>
+      <div className="menu-actions">{databaseMode ? <SessionMenu /> : <Link href="/login" className="all-buttons">Entrar</Link>}</div>
     </nav>
   );
 }
