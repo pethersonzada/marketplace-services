@@ -10,7 +10,7 @@ export const resetSchema=z.object({token:z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 const generic="Se houver uma conta elegível, enviaremos instruções para recuperar a senha.";
 export async function requestReset(email:string){
  await limit("password-reset-email",email,3,30);
- const origin=appOrigin(), preview=process.env.RESET_PREVIEW==="true" && ["localhost","127.0.0.1"].includes(origin.hostname) && process.env.VERCEL!=="1";
+ const origin=appOrigin(), preview=process.env.RESET_PREVIEW==="true" && ["localhost","127.0.0.1"].includes(origin.hostname) && process.env.VERCEL!=="1" && (process.env.NODE_ENV!=="production" || process.env.CI==="true");
  const key=process.env.RESEND_API_KEY, from=process.env.RESET_EMAIL_FROM;
  if(!preview&&!(key&&from))return {message:generic};
  const db=getDb(), user=await db.user.findUnique({where:{email},select:{id:true}});

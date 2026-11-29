@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const name = isDatabaseMode() ? (await getProvider(slug))?.user.displayName : findProvider(slug)?.name;
-  return name ? siteMetadata(name+" | Marketplace Services",isDatabaseMode()?"Conheça os serviços publicados e solicite um orçamento.":"Perfil fictício do ambiente demonstrativo.","/profile/"+encodeURIComponent(slug)) : {title:"Perfil não encontrado",robots:{index:false}};
+  return name ? {...siteMetadata(name+" | Marketplace Services",isDatabaseMode()?"Conheça os serviços publicados e solicite um orçamento.":"Perfil fictício do ambiente demonstrativo.","/profile/"+encodeURIComponent(slug)),...(isDatabaseMode()?{}:{robots:{index:false,follow:true}})} : {title:"Perfil não encontrado",robots:{index:false}};
 }
 export default async function Profile({ params }) {
   const { slug } = await params;

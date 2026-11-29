@@ -1,16 +1,12 @@
 "use client";
-import {useSyncExternalStore,useState} from "react";
+import {useState} from "react";
+import {useDemoSession,saveDemo as save} from "./session";
 import {advance,transitions} from "../../lib/demo-journey.mjs";
 import {money} from "../../lib/demo.mjs";
 import {labels,date} from "../requests/client";
 import Link from "next/link";
-const key="marketplace-demo-journey-v1",empty='{"role":"","order":null}';
-function snapshot(){try{return sessionStorage.getItem(key)||empty;}catch{return empty;}}
-function subscribe(fn){window.addEventListener("marketplace-demo",fn);return ()=>window.removeEventListener("marketplace-demo",fn);}
-function save(value){sessionStorage.setItem(key,JSON.stringify(value));window.dispatchEvent(new Event("marketplace-demo"));}
 export default function DemoJourney({initialRole}){
- const raw=useSyncExternalStore(subscribe,snapshot,()=>empty);
- let data;try{data=JSON.parse(raw);}catch{data=JSON.parse(empty);}
+ const data=useDemoSession();
  const role=initialRole||data.role,order=data.order;
  const [error,setError]=useState("");
  function choose(role){save({...data,role});window.location.assign("/demo");}

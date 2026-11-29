@@ -26,7 +26,7 @@ npm run build
 npm start
 ```
 
-O frontend demonstrativo não exige banco. A API de autenticação e catálogo usa PostgreSQL quando MARKETPLACE_MODE=database; as telas de login, cadastro, publicação, busca e perfil foram conectadas à persistência. Consulte os resultados do CI. Use somente dados fictícios na demonstração.
+O frontend demonstrativo não exige banco. A API de autenticação e catálogo usa PostgreSQL quando DATABASE_URL estiver definida, salvo MARKETPLACE_MODE=demo; as telas de login, cadastro, publicação, busca e perfil foram conectadas à persistência. Consulte os resultados do CI. Use somente dados fictícios na demonstração.
 
 ## Arquitetura atual
 
@@ -105,12 +105,12 @@ Implementação: PostgreSQL, valores monetários em centavos, timestamps com fus
 - P0: catálogo, perfis, busca, testes de navegação e auditoria implementados.
 - P1: PostgreSQL, migrations, seed, autenticação e catálogo persistente implementados.
 - P2: solicitações, orçamentos, estados, agenda e avaliações implementados; consulte a execução mais recente do CI para validar o commit.
-- P3: testes automatizados, contrato OpenAPI, health e logs implementados; deploy público, operação e atualização do portfólio pendentes de evidências.
+- P3: testes automatizados, contrato OpenAPI, health e logs implementados; deploy público em modo demo verificado; operação comercial com banco hospedado e entrega real de e-mail requer homologação.
 - Pagamentos: fora do escopo atual. Integrar apenas em sandbox após estabilizar o domínio e não coletar dados de cartão diretamente.
 
 ## Limites e contribuição
 
-Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico para atribuição das contribuições. O endereço de demonstração está documentado, mas disponibilidade e comportamento do deploy não são garantidos por este README. Não use dados pessoais ou financeiros reais.
+Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico para atribuição das contribuições. O endereço de demonstração foi verificado no deploy 5240678 (health HTTP 200, database not_configured). O README não garante disponibilidade contínua. Não use dados pessoais ou financeiros reais.
 
 ## Backlog de evolução
 
@@ -172,3 +172,11 @@ A issue #11 permanece aberta para validar deploy e atualizar o portfólio com ev
 A interface foi reconstruída com tokens CSS, Inter via next/font/google, componentes reutilizáveis, navegação responsiva, cards com dados persistidos, dashboard e timeline da contratação. O modo demo continua explícito. Consulte [Design System](docs/design-system.md).
 
 O CI mantém os testes anteriores e executa `npm run test:browser:ui` nos dois modos; as capturas de 360 e 1440 px são publicadas como artefatos interface-demo e interface-database. Testes de contraste verificam pares de tokens, não certificam conformidade WCAG completa. O build necessita acesso às fontes Google para next/font/google.
+
+## Acabamento de produto e produção
+
+- Sem banco, o login abre a jornada de demonstração isolada por aba: Cliente Demo e Prestador Demo alternam papéis para solicitar, orçar, aceitar, agendar, concluir e avaliar. Não é autenticação no servidor e não há dados reais.
+- Com banco, a reserva persistida tem resumo imprimível e protocolo UUID. Pagamentos são combinados diretamente; não há gateway nem recibo fiscal ou quitação.
+- Recuperação de conta usa token descartável de 30 minutos em hash, revogação das sessões e limites persistidos. Preview de recuperação exclusivamente local com RESET_PREVIEW=true (desenvolvimento/CI); produção requer Resend e domínio verificado. Sem SMTP integrado.
+- Cabeçalhos de segurança e cartões sociais oficiais; configuração e implantação em [deploy-producao.md](docs/deploy-producao.md).
+- Evidência: [CI 46257083732](https://github.com/pethersonzada/marketplace-services/actions/runs/46257083732) aprovou 30 testes e jornadas Playwright; [portfólio](https://github.com/pethersonzada/petherson-dev) usa seis capturas reais de CI com dados fictícios. Não confundir com clientes reais.

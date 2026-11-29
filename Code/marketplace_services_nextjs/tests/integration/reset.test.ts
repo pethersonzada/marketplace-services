@@ -15,3 +15,11 @@ test("recuperação usa hash, expira, revoga sessão e impede reuso",async()=>{
  const second=await (await post("/api/auth/forgot-password",{email})).json();const expired=new URLSearchParams(new URL(second.previewUrl).hash.slice(1)).get("token")!;await db.passwordReset.updateMany({where:{user:{email}},data:{expiresAt:new Date(0)}});assert.equal((await post("/api/auth/reset-password",{token:expired,password:"senha-nova-ficticia"})).status,422);
  const absent=await(await post("/api/auth/forgot-password",{email:"absent-"+randomUUID()+"@example.invalid"})).json();assert.equal(absent.message,data.message);assert.equal(absent.previewUrl,undefined);
 });
+
+test("limite persistido impede nova escrita do cliente",async()=>{
+ const login=await post("/api/auth/login",{email,password:"senha-nova-ficticia"});assert.equal(login.status,200);const user=(await login.json()).user;
+ const key=createHash("sha256").update("requests:"+user.id).digest("hex"),now=new Date();
+ await db.authThrottle.upsert({where:{key},create:{key,count:60,windowStart:now},update:{count:60,windowStart:now}});
+ try{const response=await post("/api/requests",{serviceId:randomUUID(),description:"Teste do limite persistido."},login.headers.get("set-cookie")!.split(";")[0]);assert.equal(response.status,429);}
+ finally{await db.authThrottle.deleteMany({where:{key}});}
+});

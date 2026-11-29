@@ -35,7 +35,8 @@ export async function handleApi(action: () => Promise<NextResponse>, options: { 
   return response;
 }
 export function appOrigin(): URL {
-  const value = process.env.APP_ORIGIN || (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : undefined);
+  const host = process.env.VERCEL_ENV==="production" ? (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) : process.env.VERCEL_URL;
+  const value = process.env.APP_ORIGIN || (host ? "https://" + host : undefined);
   if (!value) throw new ApiError(503, "CONFIGURATION_ERROR", "Origem da aplicação não configurada.");
   try {
     const origin = new URL(value);

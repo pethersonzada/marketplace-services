@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function DirectPaymentInfo(){return <section className="database-panel"><span className="eyebrow">PAGAMENTO FORA DA PLATAFORMA</span><h1>Pagamento combinado diretamente</h1><p>Abra uma solicitação para consultar o orçamento aceito, horário reservado, protocolo e status. O Marketplace não processa pagamentos nem confirma quitação.</p><Link className="all-buttons" href="/requests">Minhas solicitações</Link></section>;}
