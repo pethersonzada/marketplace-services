@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import AuthVisual from "./AuthVisual";
 import "../../styles/account.css";
 import "../../styles/database.css";
 export default function RealAccount() {
@@ -26,10 +27,10 @@ export default function RealAccount() {
     finally { setBusy(false); }
   }
   return (
-    <main className="database-panel">
+    <main className="auth-layout"><AuthVisual/><section className="auth-main"><div className="database-panel"><span className="eyebrow">SUA CONTA</span>
       <h1>{register ? "Criar conta" : "Entrar"}</h1>
-      <p>Ambiente de desenvolvimento. Use dados de teste.</p>
-      <form className="database-form" onSubmit={submit}>
+      <p>{register ? "Escolha seu perfil e comece a usar a plataforma." : "Acesse suas solicitações e serviços."}</p><p className="notice">Ambiente de desenvolvimento. Use dados de teste.</p>
+      <form className="database-form" onSubmit={submit} aria-busy={busy}>
         {register && <label>Nome<input name="name" required maxLength={120} autoComplete="name" /></label>}
         <label>E-mail<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
         <label>Senha<input name="password" type="password" minLength={12} maxLength={128} required autoComplete={register ? "new-password" : "current-password"} /></label>
@@ -40,6 +41,6 @@ export default function RealAccount() {
       </form>
       <button type="button" className="database-secondary" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "Já tenho conta" : "Criar minha conta"}</button>
       <p><Link href="/home">Voltar ao catálogo</Link></p>
-    </main>
+    </div></section></main>
   );
 }

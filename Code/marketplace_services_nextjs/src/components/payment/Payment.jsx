@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import confetti from "canvas-confetti";
+import CheckoutSteps from "../checkout/CheckoutSteps";
 import { demoItems, totalCents, money, paymentMethods, validMethod } from "../../lib/demo.mjs";
 import "../../styles/payment.css";
 
@@ -12,14 +12,13 @@ export default function Payment() {
   function confirm(event) {
     event.preventDefault();
     if (!validMethod(method)) { setError("Selecione um método válido."); return; }
-    confetti({ particleCount: 160, spread: 90, origin: { y: 0.6 } });
     router.push("/finished");
   }
   return (
     <div className="checkout-page">
       <form className="checkout-form-container" onSubmit={confirm}>
-        <h1 className="checkout-title">Pagamento simulado</h1>
-        <p>Não há cobrança, QR code, boleto, coleta de cartão ou pedido real.</p>
+        <CheckoutSteps step={2}/><span className="eyebrow">AMBIENTE DE SIMULAÇÃO</span><h1 className="checkout-title">Pagamento simulado</h1>
+        <p className="notice">Não há cobrança, QR code, boleto, coleta de cartão ou pedido real.</p>
         <hr className="checkout-divider" />
         {error && <p role="alert">{error}</p>}
         <fieldset>

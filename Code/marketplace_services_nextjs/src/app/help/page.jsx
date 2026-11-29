@@ -1,17 +1,1 @@
-import Title from "@/components/ui/Title";
-import Help from "@/components/help/Help";
-import Footer from "@/components/ui/Footer";
-
-export default function HelpPage() {
-    return (
-        <div>
-
-            <Title />
-
-            <Help />
-
-            <Footer />
-
-        </div>
-    );
-}
+import Title from "@/components/ui/Title";import Footer from "@/components/ui/Footer";import Content from "@/components/help/Help";export default function Page(){return <><Title/><main><Content/></main><Footer/></>;}

@@ -1,18 +1,1 @@
-import Footer from "@/components/ui/Footer";
-import Payment from "@/components/payment/Payment";
-import Title from "@/components/ui/Title";
-
-export default function CheckoutPage() {
-    return (
-        <div>
-
-        <Title />
-
-        <Payment />
-
-        
-        <Footer />
-        
-        </div>
-    );
-}
+import Title from "@/components/ui/Title";import Footer from "@/components/ui/Footer";import Content from "@/components/payment/Payment";export default function Page(){return <><Title/><main><Content/></main><Footer/></>;}

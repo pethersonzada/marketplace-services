@@ -1,17 +1,1 @@
-import Footer from "@/components/ui/Footer";
-import FinishedCard from "@/components/finished/FinishedCard";
-import Title from "@/components/ui/Title";
-
-export default function FinishedPage() {
-    return (
-        <div>
-
-            <Title />
-
-            <FinishedCard />
-
-            <Footer />
-
-        </div>
-    );
-}
+import Title from "@/components/ui/Title";import Footer from "@/components/ui/Footer";import Content from "@/components/finished/FinishedCard";export default function Page(){return <><Title/><main><Content/></main><Footer/></>;}

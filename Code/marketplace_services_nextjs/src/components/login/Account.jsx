@@ -1,22 +1,3 @@
 "use client";
-import { useRouter } from "next/navigation";
-import "../../styles/account.css";
-
-export default function Account() {
-  const router = useRouter();
-  return (
-    <div className="account-both-sides">
-      <div className="account-left-side">
-        <div className="greeting-top"><h1>Olá, Seja</h1></div>
-        <h1>Bem Vindo!</h1>
-      </div>
-      <div className="account-right-side">
-        <div className="login-content">
-          <h1>Acesso demonstrativo</h1>
-          <p>Este protótipo não possui cadastro, autenticação ou sessão. Não informe credenciais reais.</p>
-          <button className="all-buttons" type="button" onClick={() => router.push("/home")}>Entrar na demonstração</button>
-        </div>
-      </div>
-    </div>
-  );
-}
+import {useRouter} from "next/navigation";import AuthVisual from "./AuthVisual";import Link from "next/link";
+export default function Account(){const router=useRouter();return <main className="auth-layout"><AuthVisual/><section className="auth-main"><div className="login-content"><span className="eyebrow">CONHEÇA A PLATAFORMA</span><h1>Acesso demonstrativo</h1><p>Este modo não possui cadastro, autenticação ou sessão. Não informe credenciais reais.</p><button className="all-buttons" type="button" onClick={()=>router.push("/home")}>Entrar na demonstração</button><Link href="/home" className="text-link">Voltar ao catálogo</Link></div></section></main>;}

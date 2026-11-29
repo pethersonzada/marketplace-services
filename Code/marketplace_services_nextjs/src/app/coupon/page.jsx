@@ -1,15 +1,1 @@
-import CouponCard from "@/components/coupon/CouponCard";
-import Title from "@/components/ui/Title";
-import Footer from "@/components/ui/Footer";
-
-export default function CouponPage() {
-    return <div>
-
-        <Title />
-
-        <CouponCard />
-
-        <Footer />
-
-    </div>;
-}
+import Title from "@/components/ui/Title";import Footer from "@/components/ui/Footer";import Content from "@/components/coupon/CouponCard";export default function Page(){return <><Title/><main><Content/></main><Footer/></>;}

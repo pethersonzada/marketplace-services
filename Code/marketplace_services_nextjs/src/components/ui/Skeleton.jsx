@@ -1,0 +1,1 @@
+export default function Skeleton({label="Carregando…"}){return <div role="status" aria-label={label} className="skeleton"><span aria-hidden="true"/><span aria-hidden="true"/><span aria-hidden="true"/><small className="muted">{label}</small></div>;}

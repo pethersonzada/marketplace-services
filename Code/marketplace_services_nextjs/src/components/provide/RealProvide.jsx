@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Skeleton from "../ui/Skeleton";
+import Icon from "../ui/Icon";
 import "../../styles/database.css";
 export default function RealProvide({ categories }) {
   const [user, setUser] = useState(undefined);
@@ -37,10 +39,10 @@ export default function RealProvide({ categories }) {
   }
   return (
     <main className="database-panel">
-      <h1>Publicar serviço</h1>
+      <span className="eyebrow">ESPAÇO DO PRESTADOR</span><h1>Publicar serviço</h1><p>Apresente sua especialidade com uma descrição clara, preço base e duração estimada.</p><div className="form-tip"><Icon name="briefcase"/><span>Os serviços publicados aparecem no catálogo e podem receber solicitações de orçamento.</span></div>
       {error && <p role="alert">{error}</p>}
-      {user === undefined ? <p role="status">Consultando sessão…</p> : !user ? <p><Link href="/login">Entre ou cadastre-se</Link> como prestador para publicar.</p> : user.role !== "PROVIDER" ? <p>Somente contas de prestador podem publicar serviços.</p> : (
-        <form className="database-form" onSubmit={submit}>
+      {user === undefined ? <Skeleton label="Consultando sessão…"/> : !user ? <p><Link href="/login">Entre ou cadastre-se</Link> como prestador para publicar.</p> : user.role !== "PROVIDER" ? <p>Somente contas de prestador podem publicar serviços.</p> : (
+        <form className="database-form" onSubmit={submit} aria-busy={busy}>
           <label>Título do serviço<input name="title" required minLength={2} maxLength={120} /></label>
           <label>Categoria<select name="category" required><option value="">Selecione</option>{categories.map(category => <option key={category.slug} value={category.slug}>{category.name}</option>)}</select></label>
           <label>Descrição<textarea name="description" required minLength={5} maxLength={2000} /></label>
@@ -49,7 +51,7 @@ export default function RealProvide({ categories }) {
           <button type="submit" className="all-buttons" disabled={busy}>{busy ? "Publicando…" : "Publicar"}</button>
         </form>
       )}
-      {saved && <p role="status">Serviço publicado. <Link href={"/profile/" + saved.provider.slug}>Ver meu perfil</Link></p>}
+      {saved && <p role="status" className="toast">Serviço publicado. <Link href={"/profile/" + saved.provider.slug}>Ver meu perfil</Link></p>}
     </main>
   );
 }

@@ -19,7 +19,7 @@ export default function ProvidePage() {
   return (
     <div className="provide-container">
       {error && <div role="alert" className="form-error-overlay">{error}</div>}
-      <h2 className="provide-title">Simular cadastro de serviço</h2>
+      <span className="eyebrow">ESPAÇO DO PRESTADOR · DEMONSTRAÇÃO</span><h1 className="provide-title">Simular cadastro de serviço</h1>
       <p className="provide-subtitle">Use somente informações fictícias. Nada será publicado ou salvo.</p>
       <form className="provide-card" onSubmit={submit}>
         <div className="provide-field">
@@ -48,7 +48,7 @@ export default function ProvidePage() {
           </div>
         </div>
         <button className="all-buttons" type="submit">Validar demonstração</button>
-        {success && <p role="status">Dados de exemplo validados. Nenhum serviço foi publicado ou salvo.</p>}
+        {success && <p role="status" className="toast">Dados de exemplo validados. Nenhum serviço foi publicado ou salvo.</p>}
       </form>
     </div>
   );

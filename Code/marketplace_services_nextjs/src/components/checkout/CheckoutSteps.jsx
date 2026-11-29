@@ -1,0 +1,1 @@
+export default function CheckoutSteps({step=1}){return <ol className="checkout-steps" aria-label="Etapas da simulação">{["Resumo","Pagamento","Confirmação"].map((label,i)=><li key={label} aria-current={step===i+1?"step":undefined} data-done={step>i+1}><span>{i+1}</span>{label}</li>)}</ol>;}
