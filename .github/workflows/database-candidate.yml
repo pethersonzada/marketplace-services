@@ -1,0 +1,47 @@
+name: Preparação da persistência
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/database-candidate.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: postgresql://marketplace:ci_local_only@127.0.0.1:5432/marketplace?schema=public
+    defaults:
+      run:
+        working-directory: Code/marketplace_services_nextjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolver Prisma, Zod e TypeScript
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact @prisma/client@6 zod@4
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact prisma@6 typescript@5 @types/node@22 @types/react@19 @types/react-dom@19
+          npm ci
+          npx --no-install prisma validate
+          npx --no-install prisma generate
+          npx --no-install prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/marketplace-migration.sql
+          printf '\n' >> /tmp/marketplace-migration.sql
+          cat prisma/domain-constraints.sql >> /tmp/marketplace-migration.sql
+          npm audit --audit-level=high
+      - name: Exportar arquivos gerados para revisão
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; for(const [tag,file] of [["MANIFEST","package.json"],["LOCK","package-lock.json"],["MIGRATION","/tmp/marketplace-migration.sql"]]) { const raw=fs.readFileSync(file,"utf8"); const data=tag==="MIGRATION"?JSON.stringify(raw):JSON.stringify(JSON.parse(raw)); for(let i=0;i<data.length;i+=6000) console.log(tag+"_CHUNK:"+data.slice(i,i+6000)); console.log(tag+"_END:"+data.length); }'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-candidate
+          path: |
+            Code/marketplace_services_nextjs/package.json
+            Code/marketplace_services_nextjs/package-lock.json
+            /tmp/marketplace-migration.sql
+          retention-days: 3

@@ -1,0 +1,169 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  PROVIDER
+}
+
+enum RequestStatus {
+  REQUESTED
+  QUOTED
+  ACCEPTED
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum QuoteStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+}
+
+enum BookingStatus {
+  ACTIVE
+  CANCELLED
+}
+
+model User {
+  id           String           @id @default(uuid()) @db.Uuid
+  email        String           @unique @db.VarChar(254)
+  displayName  String           @db.VarChar(120)
+  passwordHash String
+  role         Role
+  createdAt    DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime         @updatedAt @db.Timestamptz(3)
+  provider     ProviderProfile?
+  requests     ServiceRequest[]
+  sessions     Session[]
+  statusEvents StatusEvent[]
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  tokenHash String   @unique @db.Char(64)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ProviderProfile {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @unique @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  slug       String    @unique @db.VarChar(120)
+  profession String    @db.VarChar(120)
+  bio        String    @default("") @db.VarChar(2000)
+  avatar     String?   @db.VarChar(200)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  services   Service[]
+  bookings   Booking[]
+}
+
+model Category {
+  id       String    @id @default(uuid()) @db.Uuid
+  slug     String    @unique @db.VarChar(80)
+  name     String    @unique @db.VarChar(120)
+  services Service[]
+}
+
+model Service {
+  id              String          @id @default(uuid()) @db.Uuid
+  providerId      String          @db.Uuid
+  provider        ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  categoryId      String          @db.Uuid
+  category        Category        @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  title           String          @db.VarChar(120)
+  description     String          @db.VarChar(2000)
+  priceCents      Int
+  durationMinutes Int
+  active          Boolean         @default(true)
+  createdAt       DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime        @updatedAt @db.Timestamptz(3)
+  requests        ServiceRequest[]
+
+  @@unique([providerId, title])
+  @@index([categoryId, active])
+  @@index([providerId, active])
+}
+
+model ServiceRequest {
+  id          String          @id @default(uuid()) @db.Uuid
+  customerId  String          @db.Uuid
+  customer    User            @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  serviceId   String          @db.Uuid
+  service     Service         @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  description String          @db.VarChar(2000)
+  status      RequestStatus   @default(REQUESTED)
+  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime        @updatedAt @db.Timestamptz(3)
+  quotes      Quote[]
+  booking     Booking?
+  review      Review?
+  events      StatusEvent[]
+
+  @@index([customerId, status])
+  @@index([serviceId, status])
+}
+
+model Quote {
+  id          String         @id @default(uuid()) @db.Uuid
+  requestId   String         @db.Uuid
+  request     ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  priceCents  Int
+  description String         @db.VarChar(2000)
+  status      QuoteStatus    @default(PENDING)
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+
+  @@index([requestId, status])
+}
+
+model Booking {
+  id         String          @id @default(uuid()) @db.Uuid
+  requestId  String          @unique @db.Uuid
+  request    ServiceRequest  @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  providerId String          @db.Uuid
+  provider   ProviderProfile @relation(fields: [providerId], references: [id], onDelete: Restrict)
+  startsAt   DateTime        @db.Timestamptz(3)
+  endsAt     DateTime        @db.Timestamptz(3)
+  status     BookingStatus   @default(ACTIVE)
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+
+  @@index([providerId, startsAt])
+}
+
+model Review {
+  id        String         @id @default(uuid()) @db.Uuid
+  requestId String         @unique @db.Uuid
+  request   ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  rating    Int
+  comment   String         @db.VarChar(2000)
+  createdAt DateTime       @default(now()) @db.Timestamptz(3)
+}
+
+model StatusEvent {
+  id         String         @id @default(uuid()) @db.Uuid
+  requestId  String         @db.Uuid
+  request    ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  actorId    String         @db.Uuid
+  actor      User           @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  fromStatus RequestStatus?
+  toStatus   RequestStatus
+  createdAt  DateTime       @default(now()) @db.Timestamptz(3)
+
+  @@index([requestId, createdAt])
+  @@index([actorId])
+}

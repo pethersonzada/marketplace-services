@@ -122,3 +122,7 @@ Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico pa
 ### Testes no navegador local
 
 Com as dependências instaladas, execute `npx playwright install chromium`, `npm run build` e `npm start`. Em outro terminal, execute `npm run test:browser`. O smoke test usa localhost:3000 e dados fictícios. Execute `npm audit` para verificar os avisos atuais; ausência de avisos não implica ausência de vulnerabilidades.
+
+## P1 em preparação
+
+O schema Prisma e o Compose PostgreSQL estão versionados para validação inicial na issue #6. O manifesto com Prisma, a migration gerada, o seed e a integração com banco ainda precisam ser aplicados e validados. O aplicativo continua em modo demonstrativo nesta revisão.
