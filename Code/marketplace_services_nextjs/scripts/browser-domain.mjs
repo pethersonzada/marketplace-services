@@ -7,7 +7,7 @@ const customer = await browser.newContext({ timezoneId: "UTC" }), provider = awa
 const c = await customer.newPage(), p = await provider.newPage();
 const title = "Serviço E2E " + suffix;
 async function register(context, role) {
-  const result = await context.request.post(base + "/api/auth/register", { headers: { Origin: base }, data: { displayName: role + " " + suffix, email: role.toLowerCase() + "-" + suffix + "@example.invalid", password: "senha-ficticia-e2e-123", role, ...(role === "PROVIDER" ? { profession: "Técnico E2E" } : {}) } });
+  const result = await context.request.post(base + "/api/auth/register", { headers: { Origin: base }, data: { name: role + " " + suffix, email: role.toLowerCase() + "-" + suffix + "@example.invalid", password: "senha-ficticia-e2e-123", role, ...(role === "PROVIDER" ? { profession: "Técnico E2E" } : {}) } });
   assert.equal(result.status(), 201, await result.text()); return (await result.json()).user;
 }
 async function waitStatus(page, status) { await page.getByTestId("request-status").filter({ hasText: status }).waitFor(); }
