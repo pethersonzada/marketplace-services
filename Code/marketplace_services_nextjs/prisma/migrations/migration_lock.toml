@@ -1,0 +1,2 @@
+# Migration gerenciada pelo Prisma.
+provider = "postgresql"

@@ -26,7 +26,7 @@ npm run build
 npm start
 ```
 
-O frontend demonstrativo não exige banco. O Compose e o exemplo de ambiente do PostgreSQL foram adicionados para a fase P1, que ainda está em validação. Use somente dados fictícios na demonstração.
+O frontend demonstrativo não exige banco. Para exercitar a camada de persistência local, siga o setup PostgreSQL abaixo; ainda não há autenticação nem catálogo conectados à API. Use somente dados fictícios na demonstração.
 
 ## Arquitetura atual
 
@@ -77,11 +77,11 @@ Marketplace Services.fig
 
 ## Verificação de qualidade
 
-Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Há smoke tests de navegação do catálogo e fluxo demonstrativo em Chromium desktop e mobile. O workflow também executa npm audit com falha para severidade alta/crítica; consulte a aba Actions. O lockfile foi atualizado a partir da resolução real do npm sem --force. Ainda não há testes de integração com banco.
+Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Há smoke tests de navegação do catálogo e fluxo demonstrativo em Chromium desktop e mobile. O workflow também executa npm audit com falha para severidade alta/crítica; consulte a aba Actions. O lockfile foi atualizado a partir da resolução real do npm sem --force. O job database sobe PostgreSQL com Docker Compose, aplica migration, executa o seed duas vezes e verifica constraints com testes de integração.
 
 ## Modelo de dados
 
-O schema Prisma está versionado; a migration inicial e a aplicação em PostgreSQL ainda estão em preparação na issue #6.
+Schema Prisma, migration inicial gerada pelo CLI e restrições SQL estão versionados. A aplicação em PostgreSQL e os testes são executados pelo job database; consulte a execução real do workflow.
 
 ```mermaid
 erDiagram
@@ -123,6 +123,24 @@ Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico pa
 
 Com as dependências instaladas, execute `npx playwright install chromium`, `npm run build` e `npm start`. Em outro terminal, execute `npm run test:browser`. O smoke test usa localhost:3000 e dados fictícios. Execute `npm audit` para verificar os avisos atuais; ausência de avisos não implica ausência de vulnerabilidades.
 
-## P1 em preparação
+## Persistência PostgreSQL (P1)
 
-O schema Prisma e o Compose PostgreSQL estão versionados para validação inicial na issue #6. O manifesto com Prisma, a migration gerada, o seed e a integração com banco ainda precisam ser aplicados e validados. O aplicativo continua em modo demonstrativo nesta revisão.
+O Prisma 6.12.0 foi escolhido após o npm audit bloquear versões candidatas 6.19.3 e 7.10.1 por dependências do CLI. O lockfile foi gerado pelo npm. Reavaliar novas versões estáveis antes de atualizar.
+
+Na pasta da aplicação, copie o ambiente e defina uma senha local em POSTGRES_PASSWORD e DATABASE_URL (codifique caracteres especiais na URL). Para o seed, defina ALLOW_DEMO_SEED=true e SEED_DEMO_PASSWORD com pelo menos 12 caracteres. Use apenas um banco de desenvolvimento.
+
+```bash
+cp .env.example .env
+# Edite .env antes de iniciar
+docker compose --env-file .env -f ../../docker-compose.yml up -d --wait db
+npm ci
+npm run db:validate
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run test:db
+```
+
+Seed idempotente: contas e serviços de exemplo com e-mails example.invalid; senhas recebem hash scrypt com salt independente. O seed não altera senhas existentes. As restrições SQL da migration incluem preço/duração positivos, nota 1–5, aceite único e exclusão de intervalos sobrepostos por prestador via btree_gist. A infraestrutura ainda não implica que as telas persistem dados: isso pertence à issue #7.
+
+Para parar o banco sem apagar dados: `docker compose --env-file .env -f ../../docker-compose.yml down`. A opção `-v` apaga o volume e é usada apenas no CI efêmero.

@@ -23,6 +23,8 @@ jobs:
       - run: npm ci
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
+      - run: npm run db:generate
+      - run: npm run typecheck
       - run: npm run lint
       - run: npm test
       - run: npm run build
@@ -38,3 +40,34 @@ jobs:
             sleep 1
           done
           BASE_URL=http://127.0.0.1:3000 npm run test:browser
+
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      POSTGRES_PASSWORD: ci_local_only
+      DATABASE_URL: postgresql://marketplace:ci_local_only@127.0.0.1:5432/marketplace?schema=public
+      ALLOW_DEMO_SEED: 'true'
+      SEED_DEMO_PASSWORD: ci_demo_password_12345
+    defaults:
+      run:
+        working-directory: Code/marketplace_services_nextjs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Code/marketplace_services_nextjs/package-lock.json
+      - run: npm ci
+      - run: docker compose -f ../../docker-compose.yml config --quiet
+      - run: docker compose -f ../../docker-compose.yml up -d --wait db
+      - run: npm run db:validate
+      - run: npm run db:generate
+      - run: npm run db:migrate
+      - run: npm run db:seed
+      - run: npm run db:seed
+      - run: npm run test:db
+      - name: Limpar banco efêmero
+        if: always()
+        run: docker compose -f ../../docker-compose.yml down -v
