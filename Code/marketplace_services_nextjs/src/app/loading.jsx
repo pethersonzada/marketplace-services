@@ -1,1 +1,0 @@
-import Skeleton from "@/components/ui/Skeleton";export default function Loading(){return <main className="shell page-section"><div className="surface loading-surface"><Skeleton label="Carregando página…"/></div></main>;}

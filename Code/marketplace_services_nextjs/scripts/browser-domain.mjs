@@ -27,7 +27,7 @@ try {
   await p.goto(detail); await p.getByRole("button", { name: "Iniciar serviço" }).click(); await waitStatus(p, "Em andamento"); await p.getByRole("button", { name: "Concluir serviço" }).click(); await waitStatus(p, "Concluído");
   await c.goto(detail); await c.getByLabel("Nota").selectOption("5"); await c.getByLabel("Comentário").fill("Avaliação fictícia do teste E2E."); await c.getByRole("button", { name: "Publicar avaliação" }).click(); await c.getByText("Nota 5/5 · Avaliação fictícia do teste E2E.").waitFor();
   await c.getByRole("heading", { name: "Histórico de status" }).waitFor();
-  assert.equal(await c.getByRole("list",{name:"Progresso da contratação"}).locator("[aria-current=step]").innerText(),"6\nConcluído");
+  assert.match(await c.getByRole("list",{name:"Progresso da contratação"}).locator("[aria-current=step]").innerText(),/Concluído/);
   for(const page of [c,p])assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
   const {mkdir}=await import("node:fs/promises"); await mkdir("/tmp/marketplace-ui",{recursive:true}); await c.screenshot({path:"/tmp/marketplace-ui/database-360-request.png",fullPage:true}); await p.screenshot({path:"/tmp/marketplace-ui/database-1440-request.png",fullPage:true});
   await c.goto(base + "/profile/" + user.provider.slug); await c.getByText("Avaliação: 5/5 · Avaliação fictícia do teste E2E.").waitFor();

@@ -19,3 +19,6 @@
 
 /* Additional accessibility refinements */
 .search-control input:focus-visible{outline-offset:0}.request-panel .status-badge[data-state=REQUESTED],.request-panel .status-badge[data-state=QUOTED]{color:var(--warning)}.request-panel>p.toast{color:var(--success);margin:12px 0}.database-panel>p.notice{color:var(--warning)}.checkout-card>p.notice,.checkout-form-container>p.notice{color:var(--warning)}.profile-cover{overflow:hidden}.nav-popover{max-width:calc(100vw - 24px)}.nav-popover a:focus-visible{outline-offset:-3px}.provider-link:focus-visible{outline-offset:4px}.header-search input{border-color:#9ca7b9}.auth-visual .brand:hover{color:white}.session-menu [role=alert]{font-size:12px}.help-container details summary{min-height:28px}.category-grid .category-card:focus-visible{outline-offset:2px}.checkout-page .checkout-form-container{min-width:0}.request-panel dialog{margin:auto}.request-panel dialog h2{margin-top:0}.request-panel>p.status-badge{display:inline-flex}.request-panel>p.toast{color:var(--success)}
+
+/* Contrast for interactive boundaries (non-text UI). */
+input,select,textarea,.header-search input,.filter-form .search-control{border-color:#758298}.button-secondary,.btn-cancel,.database-secondary{border-color:#758298}
