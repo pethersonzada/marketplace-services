@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
@@ -9,9 +10,9 @@ export class ApiError extends Error {
 export function json(data: unknown, status = 200): NextResponse {
   return NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
 }
-export async function handleApi(action: () => Promise<NextResponse>): Promise<NextResponse> {
+async function executeApi(action: () => Promise<NextResponse>, allowDemo: boolean): Promise<NextResponse> {
   try {
-    if (!isDatabaseMode()) throw new ApiError(503, "DEMO_MODE", "API indisponível no modo demonstrativo.");
+    if (!allowDemo && !isDatabaseMode()) throw new ApiError(503, "DEMO_MODE", "API indisponível no modo demonstrativo.");
     return await action();
   } catch (error) {
     if (error instanceof ApiError) return json({ error: { code: error.code, message: error.message, ...(error.details ? { details: error.details } : {}) } }, error.status);
@@ -23,6 +24,13 @@ export async function handleApi(action: () => Promise<NextResponse>): Promise<Ne
     } else console.error("api_error", error instanceof Error ? error.name : "unknown");
     return json({ error: { code: "INTERNAL_ERROR", message: "Não foi possível concluir a operação." } }, 500);
   }
+}
+export async function handleApi(action: () => Promise<NextResponse>, options: { allowDemo?: boolean; operation?: string } = {}): Promise<NextResponse> {
+  const requestId = randomUUID(), start = performance.now();
+  const response = await executeApi(action, options.allowDemo ?? false);
+  response.headers.set("X-Request-ID", requestId);
+  console.info(JSON.stringify({ event: "api_request", requestId, operation: options.operation ?? "api", status: response.status, durationMs: Math.round(performance.now() - start) }));
+  return response;
 }
 export function appOrigin(): URL {
   const value = process.env.APP_ORIGIN;

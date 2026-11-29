@@ -158,3 +158,13 @@ O modo database não utiliza os perfis estáticos como fallback. Páginas de cat
 Os endpoints de solicitação, orçamento, aceite, agendamento, transição e avaliação foram implementados. A interface conecta perfis e serviços a /requests/new, /requests e /requests/[id], com histórico e ações por papel/estado. O workflow executa a jornada completa no Chromium. Todas as mutações exigem sessão, origem e autorização por papel/propriedade. O aceite e as alterações de estado bloqueiam a linha da solicitação em transação; o índice parcial impede dois orçamentos aceitos. Agendamento deriva o fim da duração do serviço e usa exclusão PostgreSQL para impedir sobreposição entre solicitações diferentes. O histórico de status é gravado na mesma transação. Cancelamento antes do início libera reserva e cancela propostas pendentes; conclusão e cancelamento são terminais. Não há cobrança real.
 
 Os testes de integração incluem tentativas concorrentes reais com Promise.all, autorização e rollback. Consulte o workflow antes de considerar esses fluxos validados.
+
+## Contrato e observabilidade (P3)
+
+- [OpenAPI 3.1](docs/openapi.json): métodos, autenticação, entradas, respostas e erros. Um teste verifica a correspondência entre métodos documentados e Route Handlers.
+- [Decisões técnicas](docs/decisoes-tecnicas.md): escolhas e limitações.
+- `GET /api/health`: no modo database executa SELECT 1 e retorna 503 quando a consulta falha. No modo demo retorna 200 explicitando que não há banco configurado. Não comprova disponibilidade de dependências externas ou migrations atualizadas.
+- Respostas da API incluem `X-Request-ID`; logs JSON registram identificador, status e duração sem corpo, token ou e-mail. Não há monitoramento externo configurado.
+- O CI testa unitários, banco, endpoints, fluxo demonstrativo e fluxo de contratação em Chromium. Com o servidor database rodando, execute `npm run test:api`, `npm run test:browser:db` e `npm run test:browser:domain` contra banco de desenvolvimento descartável: os testes criam registros fictícios.
+
+A issue #11 permanece aberta para validar deploy e atualizar o portfólio com evidências. Não há pagamento real, integração externa ou ambiente de produção verificado.

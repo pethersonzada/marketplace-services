@@ -63,3 +63,11 @@ test("limite de tentativas de login permanece no banco", async () => {
   for (let i = 0; i < 5; i++) assert.equal((await call("/api/auth/login", { email: customerEmail, password: "senha-incorreta-123" })).status, 401);
   assert.equal((await call("/api/auth/login", { email: customerEmail, password })).status, 429);
 });
+
+test("health consulta PostgreSQL e retorna identificador de requisição", async () => {
+  const first = await call("/api/health");
+  assert.equal(first.status, 200); assert.deepEqual(await first.json(), { status: "ok", mode: "database", database: "ready" });
+  const id = first.headers.get("x-request-id"); assert.match(id ?? "", /^[0-9a-f-]{36}$/);
+  const second = await call("/api/auth/session");
+  assert.notEqual(second.headers.get("x-request-id"), id);
+});
