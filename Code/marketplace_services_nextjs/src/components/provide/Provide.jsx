@@ -1,101 +1,55 @@
 "use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { categories, validateDraft } from "../../lib/demo.mjs";
 import "../../styles/provide.css";
-
 export default function ProvidePage() {
-  const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("");
-  const [description, setDescription] = useState("");
-  const [price, setPrice] = useState("");
-  const [time, setTime] = useState("");
+  const [draft, setDraft] = useState({ title: "", category: "", description: "", price: "", time: "" });
   const [error, setError] = useState("");
-  const router = useRouter();
-
-  const handlePublish = () => {
-    if (!title.trim() || !category.trim() || !description.trim() || !price.trim() || !time.trim()) {
-      setError("Por favor, preencha todos os campos antes de publicar!");
-      setTimeout(() => setError(""), 4000);
-      return;
-    }
-
-    router.push("/login"); 
-  };
-
+  const [success, setSuccess] = useState(false);
+  function change(event) {
+    const { name, value } = event.target;
+    setDraft(previous => ({ ...previous, [name]: value }));
+    setError(""); setSuccess(false);
+  }
+  function submit(event) {
+    event.preventDefault();
+    const result = validateDraft(draft);
+    setError(result ?? ""); setSuccess(!result);
+  }
   return (
     <div className="provide-container">
-      {error && <div className="form-error-overlay">{error}</div>}
-
-      <h2 className="provide-title">Cadastrar Serviço</h2>
-      <p className="provide-subtitle">Adicione as informações do serviço que você deseja oferecer.</p>
-
-      <div className="provide-card">
+      {error && <div role="alert" className="form-error-overlay">{error}</div>}
+      <h2 className="provide-title">Simular cadastro de serviço</h2>
+      <p className="provide-subtitle">Use somente informações fictícias. Nada será publicado ou salvo.</p>
+      <form className="provide-card" onSubmit={submit}>
         <div className="provide-field">
-          <label className="provide-label">Título do Serviço</label>
-          <input
-            type="text"
-            className="provide-input"
-            placeholder="Ex: Conserto de Computadores"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
+          <label className="provide-label" htmlFor="title">Título do Serviço</label>
+          <input id="title" name="title" className="provide-input" required maxLength={120} value={draft.title} onChange={change} />
         </div>
-
         <div className="provide-field">
-          <label className="provide-label">Categoria</label>
-          <select
-            className="provide-select"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
+          <label className="provide-label" htmlFor="category">Categoria</label>
+          <select id="category" name="category" className="provide-select" required value={draft.category} onChange={change}>
             <option value="">Selecione...</option>
-            <option>Informática</option>
-            <option>Reformas</option>
-            <option>Design & Arte</option>
-            <option>Limpeza</option>
-            <option>Aulas & Treinamentos</option>
+            {categories.map(name => <option key={name} value={name}>{name}</option>)}
           </select>
         </div>
-
         <div className="provide-field">
-          <label className="provide-label">Descrição</label>
-          <textarea
-            className="provide-textarea"
-            placeholder="Descreva o serviço com detalhes..."
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
+          <label className="provide-label" htmlFor="description">Descrição</label>
+          <textarea id="description" name="description" className="provide-textarea" required maxLength={2000} value={draft.description} onChange={change} />
         </div>
-
         <div className="provide-row">
           <div className="provide-field provide-field-half">
-            <label className="provide-label">Preço Base</label>
-            <input
-              type="number"
-              className="provide-input"
-              placeholder="R$"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-            />
+            <label className="provide-label" htmlFor="price">Preço Base (R$)</label>
+            <input id="price" name="price" className="provide-input" type="number" required min="0.01" step="0.01" value={draft.price} onChange={change} />
           </div>
-
           <div className="provide-field provide-field-half">
-            <label className="provide-label">Tempo Médio</label>
-            <input
-              type="text"
-              className="provide-input"
-              placeholder="Ex: 2 horas"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-            />
+            <label className="provide-label" htmlFor="time">Tempo Médio</label>
+            <input id="time" name="time" className="provide-input" required maxLength={80} value={draft.time} onChange={change} />
           </div>
         </div>
-
-        <button className="all-buttons" onClick={handlePublish}>
-          Publicar
-        </button>
-      </div>
+        <button className="all-buttons" type="submit">Validar demonstração</button>
+        {success && <p role="status">Dados de exemplo validados. Nenhum serviço foi publicado ou salvo.</p>}
+      </form>
     </div>
   );
 }

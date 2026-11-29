@@ -1,22 +1,14 @@
-"use client";
-
+import Link from "next/link";
 import "../../styles/finished.css";
-
 export default function FinishedCard() {
   return (
     <div className="checkout-page">
       <div className="checkout-form-container">
-        <h1 className="checkout-title">Pedido Finalizado</h1>
+        <h1 className="checkout-title">Demonstração concluída</h1>
         <hr className="checkout-divider" />
-
-        <p className="success-message">🎉 Seu pedido foi realizado com sucesso!</p>
-        <p className="success-subtitle">
-          Obrigado por escolher nossos serviços! Em breve você receberá mais informações no seu e-mail.
-        </p>
-
-        <a href="/home">
-          <button className="btn btn-pay">Voltar ao Início</button>
-        </a>
+        <p className="success-message">Fluxo de demonstração concluído.</p>
+        <p className="success-subtitle">Nenhum pedido foi criado, nenhuma cobrança foi realizada e nenhum e-mail foi enviado.</p>
+        <Link href="/home" className="btn btn-pay">Voltar ao início</Link>
       </div>
     </div>
   );
