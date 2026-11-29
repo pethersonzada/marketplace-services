@@ -45,6 +45,7 @@ model User {
   provider     ProviderProfile?
   requests     ServiceRequest[]
   sessions     Session[]
+  passwordResets PasswordReset[]
   statusEvents StatusEvent[]
 }
 
@@ -175,4 +176,14 @@ model AuthThrottle {
   updatedAt   DateTime @updatedAt @db.Timestamptz(3)
 
   @@index([updatedAt])
+}
+
+model PasswordReset {
+  tokenHash String @id @db.Char(64)
+  userId String @db.Uuid
+  user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  @@index([userId])
+  @@index([expiresAt])
 }

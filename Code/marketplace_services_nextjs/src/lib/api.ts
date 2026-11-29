@@ -16,7 +16,9 @@ async function executeApi(action: () => Promise<NextResponse>, allowDemo: boolea
     return await action();
   } catch (error) {
     if (error instanceof ApiError) return json({ error: { code: error.code, message: error.message, ...(error.details ? { details: error.details } : {}) } }, error.status);
+    if (error instanceof Prisma.PrismaClientInitializationError) return json({ error: { code: "DATABASE_UNAVAILABLE", message: "Banco temporariamente indisponível." } }, 503);
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
+      if (["P1001","P1002","P1017","P2024","P2021","P2022"].includes(error.code)) return json({ error: { code: "DATABASE_UNAVAILABLE", message: "Banco temporariamente indisponível." } }, 503);
       if (error.code === "P2002") return json({ error: { code: "CONFLICT", message: "Registro já existente ou operação conflitante." } }, 409);
       if (error.code === "P2025") return json({ error: { code: "NOT_FOUND", message: "Registro não encontrado." } }, 404);
       if (error.code === "P2003") return json({ error: { code: "CONFLICT", message: "Referência inválida." } }, 409);
@@ -33,7 +35,7 @@ export async function handleApi(action: () => Promise<NextResponse>, options: { 
   return response;
 }
 export function appOrigin(): URL {
-  const value = process.env.APP_ORIGIN;
+  const value = process.env.APP_ORIGIN || (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : undefined);
   if (!value) throw new ApiError(503, "CONFIGURATION_ERROR", "Origem da aplicação não configurada.");
   try {
     const origin = new URL(value);

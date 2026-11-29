@@ -40,7 +40,7 @@ export default function RealAccount() {
         <button type="submit" className="all-buttons" disabled={busy}>{busy ? "Enviando…" : register ? "Cadastrar" : "Entrar"}</button>
       </form>
       <button type="button" className="database-secondary" disabled={busy} onClick={() => { setRegister(!register); setError(""); }}>{register ? "Já tenho conta" : "Criar minha conta"}</button>
-      <p><Link href="/home">Voltar ao catálogo</Link></p>
+      {!register&&<p><Link href="/forgot-password">Esqueci minha senha</Link></p>}<p><Link href="/home">Voltar ao catálogo</Link></p>
     </div></section></main>
   );
 }

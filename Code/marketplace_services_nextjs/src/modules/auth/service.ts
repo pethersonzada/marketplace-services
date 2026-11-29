@@ -67,6 +67,9 @@ export async function login(input: z.infer<typeof loginSchema>, previousToken?: 
   if (!record || !matches) throw new ApiError(401, "INVALID_CREDENTIALS", "E-mail ou senha inválidos.");
   const session = newToken();
   const user = await db.$transaction(async tx => {
+    await tx.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${record.id}::uuid FOR UPDATE`;
+    const latest = await tx.user.findUniqueOrThrow({where:{id:record.id},select:{passwordHash:true}});
+    if(latest.passwordHash!==record.passwordHash)throw new ApiError(401,"INVALID_CREDENTIALS","E-mail ou senha inválidos.");
     if (previousToken && /^[A-Za-z0-9_-]{43}$/.test(previousToken)) await tx.session.deleteMany({ where: { tokenHash: digest(previousToken) } });
     await tx.authThrottle.deleteMany({ where: { key: digest("login:" + input.email) } });
     await tx.session.create({ data: { userId: record.id, tokenHash: digest(session.token), expiresAt: session.expiresAt } });
