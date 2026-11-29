@@ -15,7 +15,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
     "test:db": "node --import tsx --test tests/integration/database.test.ts",
-    "test:api": "node --import tsx --test tests/integration/api.test.ts",
+    "test:api": "node --import tsx --test --test-concurrency=1 tests/integration/api.test.ts tests/integration/marketplace.test.ts",
     "test:browser:db": "node scripts/browser-database.mjs"
   },
   "dependencies": {
