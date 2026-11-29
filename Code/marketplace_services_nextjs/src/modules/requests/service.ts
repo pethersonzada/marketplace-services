@@ -96,6 +96,11 @@ export async function schedule(user: AuthUser, id: string, input: z.infer<typeof
       const request = await locked(tx, id, user);
       if (request.status !== "ACCEPTED") conflict("Aceite o orçamento antes de agendar.");
       const endsAt = new Date(startsAt.getTime() + request.service.durationMinutes * 60000);
+      // Serializa reservas do mesmo prestador antes de testar o intervalo.
+      // NO KEY UPDATE não interfere nas referências FK; a exclusão GiST continua sendo a garantia final.
+      await tx.$queryRaw`SELECT "id" FROM "ProviderProfile" WHERE "id" = ${request.service.providerId}::uuid FOR NO KEY UPDATE`;
+      const overlap = await tx.booking.findFirst({ where: { providerId: request.service.providerId, status: "ACTIVE", startsAt: { lt: endsAt }, endsAt: { gt: startsAt } }, select: { id: true } });
+      if (overlap) throw new ApiError(409, "BOOKING_CONFLICT", "Este horário já está reservado para o prestador.");
       await tx.booking.create({ data: { requestId: id, providerId: request.service.providerId, startsAt, endsAt } });
       await transition(tx, id, "ACCEPTED", "SCHEDULED", user);
       return view(tx, id);
