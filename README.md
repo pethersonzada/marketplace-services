@@ -1,6 +1,6 @@
 # Marketplace Services
 
-Protótipo acadêmico de um marketplace de serviços desenvolvido na disciplina de Front-End Frameworks. A proposta de produto é conectar clientes a prestadores de serviços locais, da descoberta até a contratação. A versão atual mantém um modo demonstrativo e um modo PostgreSQL para autenticação, catálogo e publicação de serviços. Solicitações, orçamentos, agendamentos e pagamentos reais ainda estão no roadmap.
+Protótipo acadêmico de um marketplace de serviços desenvolvido na disciplina de Front-End Frameworks. A proposta de produto é conectar clientes a prestadores de serviços locais, da descoberta até a contratação. A versão atual mantém um modo demonstrativo e um modo PostgreSQL para autenticação, catálogo e publicação de serviços. O modo PostgreSQL também possui solicitações, orçamentos, agendamentos e avaliações; pagamentos reais permanecem fora do escopo atual.
 
 - [Demonstração documentada](https://marketplace-services-zeta.vercel.app/home)
 - [Design no Figma](https://bit.ly/4nF7iHu)
@@ -36,7 +36,9 @@ Next.js 16, React 19, JavaScript/JSX, CSS, canvas-confetti, ESLint 9 e Playwrigh
 flowchart TD
     U[Navegador] --> R[Next.js App Router]
     R --> C[Componentes React]
-    C --> D[Dados estáticos compartilhados e estado local]
+    C --> D[Dados estáticos no modo demo]
+    C --> API[Route Handlers e módulos de domínio]
+    API --> P[Prisma e PostgreSQL]
     R --> A[Imagens, fontes e CSS]
 ```
 
@@ -59,14 +61,14 @@ Marketplace Services.fig
 | Área | Implementação |
 | --- | --- |
 | Home, categorias, menu e rodapé | Interface e navegação |
-| Prestadores e avaliações | Catálogo fictício no modo demo; perfis e serviços PostgreSQL no modo database; avaliações reais pendentes |
+| Prestadores e avaliações | Catálogo fictício no modo demo; perfis e serviços PostgreSQL no modo database; avaliações de serviços concluídos |
 | Login e publicação | Cadastro, login, sessão revogável e publicação persistente no modo database; demonstração sem credenciais no modo demo |
 | Busca e filtros | Busca e filtros sobre catálogo fictício ou sobre PostgreSQL com unaccent e parâmetros SQL |
 | Cupons e planos empresariais | Apresentação visual; sem resgate ou assinatura |
 | Checkout e confirmação | Demonstração de jornada, sem pedido persistido |
 | Cartão, boleto e PIX | Métodos ilustrativos, sem coleta de cartão ou cobrança |
-| Agendamento, orçamento, histórico e status | Roadmap |
-| API, autorização e banco | Prisma, PostgreSQL, Zod, sessão e autorização por papel; ciclo de contratação pendente |
+| Agendamento, orçamento, histórico e status | API e telas persistentes, com autorização, transações e exclusão de conflitos |
+| API, autorização e banco | Prisma, PostgreSQL, Zod, sessão e autorização por papel; ciclo de contratação persistente |
 
 ## Decisões técnicas e trade-offs
 
@@ -151,8 +153,8 @@ Configure MARKETPLACE_MODE=database e APP_ORIGIN=http://localhost:3000 no ambien
 
 O modo database não utiliza os perfis estáticos como fallback. Páginas de catálogo consultam PostgreSQL e o perfil desconhecido retorna 404. O checkout continua demonstrativo e não é apresentado como contratação no perfil persistente. A CI executa testes de endpoints e smoke test real de cadastro, publicação, busca e logout no navegador. Consulte as evidências antes de considerar o deploy pronto.
 
-## Ciclo de contratação (P2 em integração)
+## Ciclo de contratação (P2)
 
-Os endpoints de solicitação, orçamento, aceite, agendamento, transição e avaliação foram implementados. A interface ainda será conectada na #8/#9. Todas as mutações exigem sessão, origem e autorização por papel/propriedade. O aceite e as alterações de estado bloqueiam a linha da solicitação em transação; o índice parcial impede dois orçamentos aceitos. Agendamento deriva o fim da duração do serviço e usa exclusão PostgreSQL para impedir sobreposição entre solicitações diferentes. O histórico de status é gravado na mesma transação. Cancelamento antes do início libera reserva e cancela propostas pendentes; conclusão e cancelamento são terminais. Não há cobrança real.
+Os endpoints de solicitação, orçamento, aceite, agendamento, transição e avaliação foram implementados. A interface conecta perfis e serviços a /requests/new, /requests e /requests/[id], com histórico e ações por papel/estado. O workflow executa a jornada completa no Chromium. Todas as mutações exigem sessão, origem e autorização por papel/propriedade. O aceite e as alterações de estado bloqueiam a linha da solicitação em transação; o índice parcial impede dois orçamentos aceitos. Agendamento deriva o fim da duração do serviço e usa exclusão PostgreSQL para impedir sobreposição entre solicitações diferentes. O histórico de status é gravado na mesma transação. Cancelamento antes do início libera reserva e cancela propostas pendentes; conclusão e cancelamento são terminais. Não há cobrança real.
 
 Os testes de integração incluem tentativas concorrentes reais com Promise.all, autorização e rollback. Consulte o workflow antes de considerar esses fluxos validados.

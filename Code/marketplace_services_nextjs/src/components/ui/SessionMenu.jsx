@@ -20,6 +20,6 @@ export default function SessionMenu() {
   }
   return <div className="session-menu">
     {error && <span role="alert">{error}</span>}
-    {user ? <><span>{user.displayName}</span>{user.provider && <Link href={"/profile/" + user.provider.slug}>Meu perfil</Link>}<button type="button" className="all-buttons" onClick={logout}>Sair</button></> : <Link href="/login" className="all-buttons">Entrar</Link>}
+    {user ? <><span>{user.displayName}</span><Link href="/requests">Minhas solicitações</Link>{user.provider && <Link href={"/profile/" + user.provider.slug}>Meu perfil</Link>}<button type="button" className="all-buttons" onClick={logout}>Sair</button></> : <Link href="/login" className="all-buttons">Entrar</Link>}
   </div>;
 }

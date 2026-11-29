@@ -46,7 +46,7 @@ export async function listServices(input: z.infer<typeof searchSchema>): Promise
 export async function getProvider(slug: string) {
   return getDb().providerProfile.findUnique({ where: { slug }, select: {
     slug: true, profession: true, bio: true, avatar: true, user: { select: { displayName: true } },
-    services: { where: { active: true }, select: { id: true, title: true, description: true, priceCents: true, durationMinutes: true, category: { select: { slug: true, name: true } } }, orderBy: { createdAt: "desc" } },
+    services: { where: { active: true }, select: { id: true, title: true, description: true, priceCents: true, durationMinutes: true, category: { select: { slug: true, name: true } }, requests: { where: { status: "COMPLETED", review: { isNot: null } }, select: { review: { select: { id: true, rating: true, comment: true } } }, orderBy: { updatedAt: "desc" }, take: 10 } }, orderBy: { createdAt: "desc" } },
   } });
 }
 export async function createService(user: AuthUser, input: z.infer<typeof serviceSchema>) {

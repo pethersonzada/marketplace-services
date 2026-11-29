@@ -16,7 +16,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "test:db": "node --import tsx --test tests/integration/database.test.ts",
     "test:api": "node --import tsx --test --test-concurrency=1 tests/integration/api.test.ts tests/integration/marketplace.test.ts",
-    "test:browser:db": "node scripts/browser-database.mjs"
+    "test:browser:db": "node scripts/browser-database.mjs",
+    "test:browser:domain": "node scripts/browser-domain.mjs"
   },
   "dependencies": {
     "@prisma/client": "6.12.0",

@@ -83,6 +83,7 @@ jobs:
           done
           npm run test:api
           npm run test:browser:db
+          npm run test:browser:domain
       - name: Limpar banco efêmero
         if: always()
         run: docker compose -f ../../docker-compose.yml down -v

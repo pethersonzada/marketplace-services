@@ -36,7 +36,13 @@ try {
   await page.waitForURL("**/home");
   const response = await page.request.get(base + "/api/auth/session");
   assert.equal((await response.json()).user, null);
-  console.log("Cadastro, publicação, busca, perfil e logout validados no navegador com PostgreSQL.");
+  await page.goto(base + "/login");
+  await page.getByLabel("E-mail").fill("browser-" + suffix + "@example.invalid");
+  await page.getByLabel("Senha", { exact: true }).fill("senha-navegador-ficticia");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await page.waitForURL("**/home");
+  assert.equal((await (await page.request.get(base + "/api/auth/session")).json()).user.displayName, name);
+  console.log("Cadastro, login, publicação, busca, perfil e logout validados no navegador com PostgreSQL.");
 } catch (error) {
   console.error("Falha no fluxo persistente", page.url(), (await page.locator("body").innerText()).slice(0, 2500)); throw error;
 } finally { await browser.close(); }
