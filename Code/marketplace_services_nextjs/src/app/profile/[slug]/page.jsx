@@ -1,3 +1,4 @@
+import {siteMetadata} from "@/lib/site-metadata";
 import { notFound } from "next/navigation";
 import Title from "@/components/ui/Title";
 import Footer from "@/components/ui/Footer";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const name = isDatabaseMode() ? (await getProvider(slug))?.user.displayName : findProvider(slug)?.name;
-  return { title: name ? name + " | Marketplace Services" : "Perfil não encontrado" };
+  return name ? siteMetadata(name+" | Marketplace Services",isDatabaseMode()?"Conheça os serviços publicados e solicite um orçamento.":"Perfil fictício do ambiente demonstrativo.","/profile/"+encodeURIComponent(slug)) : {title:"Perfil não encontrado",robots:{index:false}};
 }
 export default async function Profile({ params }) {
   const { slug } = await params;

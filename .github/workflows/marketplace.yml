@@ -40,6 +40,7 @@ jobs:
             sleep 1
           done
           BASE_URL=http://127.0.0.1:3000 npm run test:browser
+          BASE_URL=http://127.0.0.1:3000 node scripts/browser-demo-journey.mjs
           BASE_URL=http://127.0.0.1:3000 npm run test:browser:ui
       - name: Publicar capturas do modo demo
         if: always()
@@ -78,6 +79,7 @@ jobs:
       - run: npm run db:validate
       - run: npm run db:generate
       - run: npm run db:migrate
+      - run: npm run db:seed:categories
       - run: npm run db:seed
       - run: npm run db:seed
       - run: npm run test:db

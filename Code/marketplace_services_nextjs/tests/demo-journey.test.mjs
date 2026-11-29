@@ -1,0 +1,4 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {advance} from "../src/lib/demo-journey.mjs";
+test("sandbox permite somente o papel e a etapa esperados",()=>{const now=new Date("2026-11-29T12:00:00Z");let order={status:"REQUESTED",events:[]};assert.throws(()=>advance(order,"customer","QUOTED",{priceCents:8000},now));order=advance(order,"provider","QUOTED",{priceCents:8000},now);order=advance(order,"customer","ACCEPTED",{},now);assert.throws(()=>advance(order,"customer","SCHEDULED",{startsAt:now.toISOString()},now));order=advance(order,"customer","SCHEDULED",{startsAt:"2026-11-30T12:00:00Z"},now);order=advance(order,"provider","IN_PROGRESS",{},now);order=advance(order,"provider","COMPLETED",{},now);order=advance(order,"customer","review",{rating:5},now);assert.equal(order.review.rating,5);assert.throws(()=>advance(order,"customer","review",{rating:5},now));});
