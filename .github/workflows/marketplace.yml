@@ -21,27 +21,20 @@ jobs:
           cache: npm
           cache-dependency-path: Code/marketplace_services_nextjs/package-lock.json
       - run: npm ci
-      - name: Auditoria de dependências (diagnóstico)
-        run: |
-          result=0
-          npm audit --json > /tmp/marketplace-audit.json || result=$?
-          cat /tmp/marketplace-audit.json
-          exit "$result"
-        continue-on-error: true
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm test
       - run: npm run build
       - name: Instalar navegador para smoke test
         run: |
-          npm install --prefix "$RUNNER_TEMP/marketplace-browser" --no-audit --no-fund --save-exact playwright@1.56.1
-          "$RUNNER_TEMP/marketplace-browser/node_modules/.bin/playwright" install --with-deps chromium
+          npx --no-install playwright install --with-deps chromium
       - name: Verificar navegação em desktop e mobile
         run: |
-          cp scripts/browser-smoke.mjs "$RUNNER_TEMP/marketplace-browser/browser-smoke.mjs"
           npm start -- --hostname 127.0.0.1 > /tmp/marketplace-next.log 2>&1 &
           trap 'kill $! 2>/dev/null || true; cat /tmp/marketplace-next.log' EXIT
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:3000/home >/dev/null; then break; fi
             sleep 1
           done
-          BASE_URL=http://127.0.0.1:3000 node "$RUNNER_TEMP/marketplace-browser/browser-smoke.mjs"
+          BASE_URL=http://127.0.0.1:3000 npm run test:browser

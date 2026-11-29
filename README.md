@@ -30,7 +30,7 @@ Não há banco de dados, servidor externo, chave de API ou variável de ambiente
 
 ## Arquitetura atual
 
-Next.js 16, React 19, JavaScript/JSX, CSS, canvas-confetti e ESLint 9. O lockfile permite instalar as versões resolvidas pelo projeto.
+Next.js 16, React 19, JavaScript/JSX, CSS, canvas-confetti, ESLint 9 e Playwright. O lockfile permite instalar as versões resolvidas pelo projeto.
 
 ```mermaid
 flowchart TD
@@ -77,7 +77,7 @@ Marketplace Services.fig
 
 ## Verificação de qualidade
 
-Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Há smoke tests de navegação do catálogo em Chromium desktop e mobile; consulte o resultado do workflow. Ainda não há testes de integração com banco.
+Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Há smoke tests de navegação do catálogo e fluxo demonstrativo em Chromium desktop e mobile. O workflow também executa npm audit com falha para severidade alta/crítica; consulte a aba Actions. O lockfile foi atualizado a partir da resolução real do npm sem --force. Ainda não há testes de integração com banco.
 
 ## Modelo de dados
 
@@ -118,3 +118,7 @@ Este projeto nasceu como trabalho acadêmico em equipe. Consulte o histórico pa
 - P1: [banco e Docker #6](https://github.com/pethersonzada/marketplace-services/issues/6), [auth e catálogo persistente #7](https://github.com/pethersonzada/marketplace-services/issues/7).
 - P2: [solicitações e orçamentos #8](https://github.com/pethersonzada/marketplace-services/issues/8), [agenda e avaliações #9](https://github.com/pethersonzada/marketplace-services/issues/9).
 - P3: [testes e CI #10](https://github.com/pethersonzada/marketplace-services/issues/10), [OpenAPI e observabilidade #11](https://github.com/pethersonzada/marketplace-services/issues/11).
+
+### Testes no navegador local
+
+Com as dependências instaladas, execute `npx playwright install chromium`, `npm run build` e `npm start`. Em outro terminal, execute `npm run test:browser`. O smoke test usa localhost:3000 e dados fictícios. Execute `npm audit` para verificar os avisos atuais; ausência de avisos não implica ausência de vulnerabilidades.
