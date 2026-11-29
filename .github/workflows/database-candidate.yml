@@ -25,12 +25,12 @@ jobs:
           node-version: '22'
       - name: Resolver Prisma, Zod e TypeScript
         run: |
-          npm install --package-lock-only --ignore-scripts --save-exact @prisma/client@6 zod@4
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact prisma@6 typescript@5 @types/node@22 @types/react@19 @types/react-dom@19
+          npm install --package-lock-only --ignore-scripts --save-exact @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8 zod@4 dotenv@17
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact prisma@7.10.1 typescript@5 tsx@4 @types/node@22 @types/react@19 @types/react-dom@19 @types/pg@8
           npm ci
           npx --no-install prisma validate
           npx --no-install prisma generate
-          npx --no-install prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script > /tmp/marketplace-migration.sql
+          npx --no-install prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script > /tmp/marketplace-migration.sql
           printf '\n' >> /tmp/marketplace-migration.sql
           cat prisma/domain-constraints.sql >> /tmp/marketplace-migration.sql
           npm audit --audit-level=high

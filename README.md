@@ -26,7 +26,7 @@ npm run build
 npm start
 ```
 
-Não há banco de dados, servidor externo, chave de API ou variável de ambiente obrigatória nesta versão. O arquivo `.env.example` registra esse limite. Docker Compose não é necessário até a introdução do banco. Use somente dados fictícios na demonstração.
+O frontend demonstrativo não exige banco. O Compose e o exemplo de ambiente do PostgreSQL foram adicionados para a fase P1, que ainda está em validação. Use somente dados fictícios na demonstração.
 
 ## Arquitetura atual
 
@@ -81,7 +81,7 @@ Os testes unitários usam o runner nativo do Node.js para verificar os valores d
 
 ## Modelo de dados
 
-Não existe schema, ORM ou migration implementado. O seguinte modelo é uma proposta de evolução, não uma descrição do banco atual.
+O schema Prisma está versionado; a migration inicial e a aplicação em PostgreSQL ainda estão em preparação na issue #6.
 
 ```mermaid
 erDiagram
