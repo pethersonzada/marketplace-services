@@ -22,7 +22,11 @@ jobs:
           cache-dependency-path: Code/marketplace_services_nextjs/package-lock.json
       - run: npm ci
       - name: Auditoria de dependências (diagnóstico)
-        run: npm audit --json > /tmp/marketplace-audit.json; result=$?; cat /tmp/marketplace-audit.json; exit "$result"
+        run: |
+          result=0
+          npm audit --json > /tmp/marketplace-audit.json || result=$?
+          cat /tmp/marketplace-audit.json
+          exit "$result"
         continue-on-error: true
       - run: npm run lint
       - run: npm test

@@ -170,3 +170,10 @@
   .profile-card-left-side-func { margin-top: 0; }
   .how-it-works-container img { max-width: 100%; padding: 0 10px; }
 }
+
+/* Ajustes dos cartões com catálogo compartilhado. */
+.provider-link { display: block; max-width: 100%; text-decoration: none; }
+.provider-link .profile-card { box-sizing: border-box; max-width: 100%; }
+.provider-link .profile-card-label { margin-top: 0; }
+.provider-link .profile-card-left-side img { height: auto; }
+.provider-link:focus-visible { outline: 3px solid #0b4f9c; outline-offset: 4px; border-radius: 30px; }

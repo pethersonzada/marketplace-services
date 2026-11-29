@@ -5,7 +5,7 @@ import "../../styles/avatar.css";
 
 export default function ProviderCard({ provider }) {
   return (
-    <Link href={`/profile/${provider.slug}`} className="provider-link">
+    <Link href={`/profile/${provider.slug}`} className="provider-link" aria-label={provider.name + " - " + provider.profession}>
       <article className="profile-card">
         <div className="profile-card-left-side">
           <Image src={provider.avatar} alt="" width={96} height={96} />
