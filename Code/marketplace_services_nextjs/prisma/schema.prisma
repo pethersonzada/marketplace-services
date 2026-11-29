@@ -167,3 +167,12 @@ model StatusEvent {
   @@index([requestId, createdAt])
   @@index([actorId])
 }
+
+model AuthThrottle {
+  key         String   @id @db.Char(64)
+  count       Int
+  windowStart DateTime @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([updatedAt])
+}

@@ -49,6 +49,9 @@ jobs:
       DATABASE_URL: postgresql://marketplace:ci_local_only@127.0.0.1:5432/marketplace?schema=public
       ALLOW_DEMO_SEED: 'true'
       SEED_DEMO_PASSWORD: ci_demo_password_12345
+      MARKETPLACE_MODE: database
+      APP_ORIGIN: http://127.0.0.1:3000
+      API_BASE_URL: http://127.0.0.1:3000
     defaults:
       run:
         working-directory: Code/marketplace_services_nextjs
@@ -68,6 +71,16 @@ jobs:
       - run: npm run db:seed
       - run: npm run db:seed
       - run: npm run test:db
+      - run: npm run build
+      - name: Testar endpoints com banco real
+        run: |
+          npm start -- --hostname 127.0.0.1 > /tmp/marketplace-api.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true; cat /tmp/marketplace-api.log' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/api/services >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:api
       - name: Limpar banco efêmero
         if: always()
         run: docker compose -f ../../docker-compose.yml down -v

@@ -26,7 +26,7 @@ npm run build
 npm start
 ```
 
-O frontend demonstrativo não exige banco. Para exercitar a camada de persistência local, siga o setup PostgreSQL abaixo; ainda não há autenticação nem catálogo conectados à API. Use somente dados fictícios na demonstração.
+O frontend demonstrativo não exige banco. A API de autenticação e catálogo usa PostgreSQL quando MARKETPLACE_MODE=database; as telas ainda estão em integração na issue #7. Use somente dados fictícios na demonstração.
 
 ## Arquitetura atual
 
@@ -141,6 +141,10 @@ npm run db:seed
 npm run test:db
 ```
 
-Seed idempotente: contas e serviços de exemplo com e-mails example.invalid; senhas recebem hash scrypt com salt independente. O seed não altera senhas existentes. As restrições SQL da migration incluem preço/duração positivos, nota 1–5, aceite único e exclusão de intervalos sobrepostos por prestador via btree_gist. A infraestrutura ainda não implica que as telas persistem dados: isso pertence à issue #7.
+Seed idempotente: contas e serviços de exemplo com e-mails example.invalid; senhas recebem hash scrypt com salt independente. O seed não altera senhas existentes. As restrições SQL da migration incluem preço/duração positivos, nota 1–5, aceite único e exclusão de intervalos sobrepostos por prestador via btree_gist. A API já possui endpoints para cadastro, login, logout, sessão, categorias, publicação e consulta de serviços. A integração das telas está pendente na issue #7.
 
 Para parar o banco sem apagar dados: `docker compose --env-file .env -f ../../docker-compose.yml down`. A opção `-v` apaga o volume e é usada apenas no CI efêmero.
+
+## API em integração (P1)
+
+Configure MARKETPLACE_MODE=database e APP_ORIGIN=http://localhost:3000 no ambiente local para ativar a API. Sem essa configuração, o modo demonstrativo continua disponível e os endpoints retornam 503. As mutações exigem Origin correspondente, entradas validadas com Zod e sessão revogável em cookie HttpOnly/SameSite=Lax (Secure em HTTPS). Login usa scrypt, token aleatório de sessão armazenado apenas como hash e limite de cinco tentativas por e-mail a cada 15 minutos. Não há verificação de e-mail, recuperação de senha ou limitação global por IP; antes de expor cadastro/login ao público, adicione proteção de abuso no proxy. Os testes de endpoints usam banco isolado e não comprovam deploy público.

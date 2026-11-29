@@ -14,7 +14,8 @@
     "db:validate": "prisma validate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "test:db": "node --import tsx --test tests/integration/*.test.ts"
+    "test:db": "node --import tsx --test tests/integration/database.test.ts",
+    "test:api": "node --import tsx --test tests/integration/api.test.ts"
   },
   "dependencies": {
     "@prisma/client": "6.12.0",
