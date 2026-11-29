@@ -30,7 +30,7 @@ O frontend demonstrativo não exige banco. A API de autenticação e catálogo u
 
 ## Arquitetura atual
 
-Next.js 16, React 19, JavaScript/JSX, CSS, canvas-confetti, ESLint 9 e Playwright. O lockfile permite instalar as versões resolvidas pelo projeto.
+Next.js 16, React 19, TypeScript incremental, JavaScript/JSX, CSS, Prisma, PostgreSQL, Zod, ESLint 9 e Playwright. O lockfile permite instalar as versões resolvidas pelo projeto.
 
 ```mermaid
 flowchart TD
@@ -98,17 +98,15 @@ erDiagram
     SERVICE_REQUEST ||--o| REVIEW : avalia
 ```
 
-Proposta: PostgreSQL, valores monetários em centavos, timestamps em UTC, chaves estrangeiras e restrições de unicidade. Uma solicitação pode receber vários orçamentos, mas aceitar somente um. Agendamentos devem impedir sobreposição de horários do prestador em transação.
+Implementação: PostgreSQL, valores monetários em centavos, timestamps com fuso, chaves estrangeiras e restrições de unicidade. Uma solicitação pode receber vários orçamentos, mas aceitar somente um. A transação bloqueia reservas por prestador, verifica o intervalo e mantém a exclusão GiST como garantia final.
 
 ## Roadmap de engenharia
 
-1. Catálogo centralizado, busca e perfis por slug; ampliar a verificação visual e auditar dependências.
-2. Introduzir TypeScript incremental, ampliar testes e acompanhar o workflow de integração contínua.
-3. Implementar PostgreSQL com migrations, seed fictício e Docker Compose.
-4. Implementar autenticação e autorização por cliente/prestador, catálogo persistente e busca.
-5. Implementar solicitação, orçamento, aceite, agenda e histórico de status; testar concorrência e acesso indevido.
-6. Adicionar contratos de API, logs, testes de integração e E2E.
-7. Integrar pagamentos apenas em sandbox após estabilizar o domínio; não coletar dados de cartão diretamente.
+- P0: catálogo, perfis, busca, testes de navegação e auditoria implementados.
+- P1: PostgreSQL, migrations, seed, autenticação e catálogo persistente implementados.
+- P2: solicitações, orçamentos, estados, agenda e avaliações implementados; consulte a execução mais recente do CI para validar o commit.
+- P3: testes automatizados, contrato OpenAPI, health e logs implementados; deploy público, operação e atualização do portfólio pendentes de evidências.
+- Pagamentos: fora do escopo atual. Integrar apenas em sandbox após estabilizar o domínio e não coletar dados de cartão diretamente.
 
 ## Limites e contribuição
 

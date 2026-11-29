@@ -113,6 +113,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -214,6 +220,12 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Register"
+              },
+              "example": {
+                "name": "Cliente de teste",
+                "email": "cliente@example.invalid",
+                "password": "senha-ficticia-12345",
+                "role": "CUSTOMER"
               }
             }
           }
@@ -441,6 +453,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Login"
+              },
+              "example": {
+                "email": "cliente@example.invalid",
+                "password": "senha-ficticia-12345"
               }
             }
           }
@@ -955,6 +971,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -1056,6 +1078,13 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ServiceInput"
+              },
+              "example": {
+                "title": "Revisão de computador",
+                "description": "Exemplo fictício de manutenção.",
+                "category": "informatica",
+                "priceCents": 9000,
+                "durationMinutes": 60
               }
             }
           }
@@ -1511,6 +1540,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RequestInput"
+              },
+              "example": {
+                "serviceId": "00000000-0000-4000-8000-000000000001",
+                "description": "Exemplo fictício de solicitação."
               }
             }
           }
@@ -1804,6 +1837,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -1905,6 +1944,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/QuoteInput"
+              },
+              "example": {
+                "priceCents": 9500,
+                "description": "Exemplo fictício de orçamento."
               }
             }
           }
@@ -2038,6 +2081,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -2244,6 +2293,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -2345,6 +2400,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BookingInput"
+              },
+              "example": {
+                "startsAt": "2027-01-15T09:00:00-03:00"
               }
             }
           }
@@ -2496,6 +2554,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -2597,6 +2661,9 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/StatusInput"
+              },
+              "example": {
+                "status": "IN_PROGRESS"
               }
             }
           }
@@ -2748,6 +2815,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONFLICT",
+                    "message": "Operação conflitante."
+                  }
                 }
               }
             }
@@ -2849,6 +2922,10 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ReviewInput"
+              },
+              "example": {
+                "rating": 5,
+                "comment": "Exemplo fictício de avaliação."
               }
             }
           }
@@ -2877,6 +2954,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Health"
+                },
+                "examples": {
+                  "database": {
+                    "value": {
+                      "status": "ok",
+                      "mode": "database",
+                      "database": "ready"
+                    }
+                  },
+                  "demo": {
+                    "value": {
+                      "status": "ok",
+                      "mode": "demo",
+                      "database": "not_configured"
+                    }
+                  }
                 }
               }
             }
@@ -2913,6 +3006,12 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "DATABASE_UNAVAILABLE",
+                    "message": "Banco de dados indisponível."
+                  }
                 }
               }
             }
