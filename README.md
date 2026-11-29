@@ -21,11 +21,12 @@ Acesse http://localhost:3000. A raiz redireciona para /home.
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm start
 ```
 
-Não há banco de dados, servidor externo, chave de API ou variável de ambiente obrigatória nesta versão. Use somente dados fictícios na demonstração.
+Não há banco de dados, servidor externo, chave de API ou variável de ambiente obrigatória nesta versão. O arquivo `.env.example` registra esse limite. Docker Compose não é necessário até a introdução do banco. Use somente dados fictícios na demonstração.
 
 ## Arquitetura atual
 
@@ -35,7 +36,7 @@ Next.js 16, React 19, JavaScript/JSX, CSS, canvas-confetti e ESLint 9. O lockfil
 flowchart TD
     U[Navegador] --> R[Next.js App Router]
     R --> C[Componentes React]
-    C --> D[Dados estáticos e estado local]
+    C --> D[Dados estáticos compartilhados e estado local]
     R --> A[Imagens, fontes e CSS]
 ```
 
@@ -45,6 +46,8 @@ Code/marketplace_services_nextjs/
   public/                          # Recursos usados pela aplicação
   src/app/                         # Rotas e layouts
   src/components/                  # Componentes por etapa da jornada
+  src/lib/                         # Dados e validações demonstrativas
+  tests/                           # Testes unitários com node:test
   src/styles/                      # Estilos
   package.json
   package-lock.json
@@ -61,7 +64,7 @@ Marketplace Services.fig
 | Busca e filtros | Campo e botões visuais; sem pesquisa real |
 | Cupons e planos empresariais | Apresentação visual; sem resgate ou assinatura |
 | Checkout e confirmação | Demonstração de jornada, sem pedido persistido |
-| Cartão, boleto e PIX | Métodos ilustrativos, sem cobrança |
+| Cartão, boleto e PIX | Métodos ilustrativos, sem coleta de cartão ou cobrança |
 | Agendamento, orçamento, histórico e status | Roadmap |
 | API, autorização e banco | Roadmap |
 
@@ -71,6 +74,10 @@ Marketplace Services.fig
 - Estado local do React: baixo custo para demonstrar formulários e navegação; não garante continuidade após recarregar ou entre usuários.
 - CSS próprio: controle sobre o design, com custo de manutenção e duplicação.
 - Dados estáticos: demonstração independente de serviços externos; não comprovam catálogo real nem regras de marketplace.
+
+## Verificação de qualidade
+
+Os testes unitários usam o runner nativo do Node.js para verificar os valores do resumo demonstrativo, métodos de pagamento e validação dos rascunhos de serviço. O workflow GitHub Actions instala dependências com npm ci e executa lint, testes e build. Consulte os resultados na aba Actions; a existência do workflow não comprova execução bem-sucedida. Ainda não há testes de integração ou de navegador.
 
 ## Modelo de dados
 
@@ -93,8 +100,8 @@ Proposta: PostgreSQL, valores monetários em centavos, timestamps em UTC, chaves
 
 ## Roadmap de engenharia
 
-1. Tornar a demonstração explícita, centralizar dados e validar a jornada.
-2. Introduzir TypeScript incremental, testes e integração contínua.
+1. Ampliar a centralização de dados para catálogo e perfis; testar a jornada no navegador. O resumo de pedido e a validação de rascunho já possuem testes unitários.
+2. Introduzir TypeScript incremental, ampliar testes e acompanhar o workflow de integração contínua.
 3. Implementar PostgreSQL com migrations, seed fictício e Docker Compose.
 4. Implementar autenticação e autorização por cliente/prestador, catálogo persistente e busca.
 5. Implementar solicitação, orçamento, aceite, agenda e histórico de status; testar concorrência e acesso indevido.
