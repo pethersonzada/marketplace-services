@@ -22,6 +22,17 @@ try{
   const page=await context.newPage();page.setDefaultTimeout(15000);
   try {
    await checkPage(page,"/home",width);
+   if(width===360){
+    const links=await page.locator('link[rel="icon"],link[rel="apple-touch-icon"]').evaluateAll(nodes=>nodes.map(n=>({rel:n.rel,href:n.getAttribute("href")})));
+    for(const path of ["/favicon.ico","/icon.svg","/apple-touch-icon.png"]){
+     assert.ok(links.some(n=>n.href===path),"Metadado ausente: "+path);
+     const response=await page.request.get(base+path);assert.equal(response.status(),200,path);
+     const data=await response.body();
+     if(path.endsWith(".ico")){assert.deepEqual([...data.subarray(0,6)],[0,0,1,0,3,0]);}
+     else if(path.endsWith(".png")){assert.equal(data.readUInt32BE(16),180);assert.equal(data.readUInt32BE(20),180);}
+     else assert.match(data.toString(),/#4338ca/);
+    }
+   }
    const tokens=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement);return Object.fromEntries(["--brand","--ink","--muted","--surface","--bg","--brand-soft","--brand-hover","--success","--success-bg","--warning","--warning-bg","--danger","--danger-bg"].map(key=>[key,s.getPropertyValue(key).trim()]));});
    for(const [fg,bg] of [["--ink","--surface"],["--muted","--surface"],["--muted","--bg"],["--surface","--brand"],["--brand-hover","--brand-soft"],["--success","--success-bg"],["--warning","--warning-bg"],["--danger","--danger-bg"]])assert.ok(contrast(tokens[fg],tokens[bg])>=4.5,"Contraste "+fg+" / "+bg);
    await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),"Pular para o conteúdo");

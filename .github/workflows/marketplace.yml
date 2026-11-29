@@ -90,6 +90,7 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/api/services >/dev/null; then break; fi
             sleep 1
           done
+          PORTFOLIO_EXPORT_BASE64=true node scripts/capture-portfolio.mjs
           npm run test:api
           npm run test:browser:db
           npm run test:browser:domain
@@ -101,6 +102,12 @@ jobs:
           name: interface-database
           path: /tmp/marketplace-ui
           if-no-files-found: ignore
+          retention-days: 7
+      - name: Publicar capturas otimizadas para portfólio
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-screenshots
+          path: /tmp/marketplace-portfolio
           retention-days: 7
       - name: Limpar banco efêmero
         if: always()
