@@ -1,7 +1,7 @@
 name: Verificação do Marketplace
 on:
   push:
-    branches: [main]
+    branches: [main, revisao-visual]
   pull_request:
   workflow_dispatch:
 permissions:

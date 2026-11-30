@@ -8,7 +8,7 @@ const mode=db?"database":"demo";
 const output=process.env.UI_ARTIFACTS||"/tmp/marketplace-ui";
 await mkdir(output,{recursive:true});
 const routes=["/home","/category","/service-providers","/login","/provide","/checkout","/payment","/finished","/help","/enterprise","/coupon","/technical-assistance","/service-providers?category=limpeza&q=nao-existe-123"];
-const dimensions=[360,390,768,1024,1440];
+const dimensions=[360,390,768,1024,1366,1440];
 function luminance(hex){let raw=hex.trim().replace(/^#/,"");if(raw.length===3)raw=raw.split("").map(v=>v+v).join("");assert.match(raw,/^[0-9a-f]{6}$/i,"Token de cor inválido: "+hex);const values=raw.match(/.{2}/g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return values[0]*.2126+values[1]*.7152+values[2]*.0722;}
 function contrast(a,b){const values=[luminance(a),luminance(b)].sort((a,b)=>b-a);return(values[0]+.05)/(values[1]+.05);}
 async function checkPage(page,path,width){
@@ -18,7 +18,7 @@ async function checkPage(page,path,width){
 }
 try{
  for(const width of dimensions){
-  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  const context=await browser.newContext({viewport:{width,height:width===1366?768:width===390?844:900},reducedMotion:"reduce"});
   const page=await context.newPage();page.setDefaultTimeout(15000);
   try {
    await checkPage(page,"/home",width);
@@ -41,9 +41,9 @@ try{
    await page.getByRole("searchbox",{name:"Busca rápida no catálogo"}).fill("informatica");await page.getByRole("button",{name:"Pesquisar no catálogo"}).click();await page.waitForURL(url=>url.searchParams.get("q")==="informatica");
    for(const route of routes){
     await checkPage(page,route,width);
-    if([360,1440].includes(width)&&["/home","/category","/service-providers","/login","/provide","/checkout","/payment","/finished"].includes(route)){await page.screenshot({path:output+"/"+mode+"-"+width+"-"+route.slice(1)+".png",fullPage:true});}
+    if([360,390,1366,1440].includes(width)&&["/home","/category","/service-providers","/login","/provide","/checkout","/payment","/finished"].includes(route)){await page.screenshot({path:output+"/"+mode+"-"+width+"-"+route.slice(1)+".png",fullPage:true});}
    }
-   await page.goto(base+"/service-providers");const profile=page.locator("a.provider-link").first();await profile.waitFor();const href=await profile.getAttribute("href");await checkPage(page,href,width);if([360,1440].includes(width))await page.screenshot({path:output+"/"+mode+"-"+width+"-profile.png",fullPage:true});
+   await page.goto(base+"/service-providers");const profile=page.locator("a.provider-link").first();await profile.waitFor();const href=await profile.getAttribute("href");await checkPage(page,href,width);if([360,390,1366,1440].includes(width))await page.screenshot({path:output+"/"+mode+"-"+width+"-profile.png",fullPage:true});
    if(db){await checkPage(page,"/requests",width);await page.getByRole("alert").filter({hasText:"Entre para continuar"}).waitFor();}
    console.log(mode+": layout, menu, teclado e contraste dos tokens aprovados em "+width+"px.");
   }finally{await context.close();}
