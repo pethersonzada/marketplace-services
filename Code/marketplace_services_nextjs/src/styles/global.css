@@ -47,3 +47,6 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}h1{line
 
 /* Fichas longas de contas cadastradas devem quebrar dentro da coluna. */
 .listing-person h3,.listing-person .provider-profession{overflow-wrap:anywhere}.market-header .session-menu{min-width:0}.market-header .session-menu .session-name{overflow-wrap:anywhere}
+
+/* Densidade de vitrine: três fichas completas acima da dobra em 1366×768. */
+@media(min-width:801px){.market-search{padding:14px 0 10px}.market-search h1{font-size:clamp(1.65rem,2.9vw,2.35rem);margin-bottom:8px}.market-categories .category-card{min-height:60px;padding:13px 9px 5px}.market-categories .category-grid{gap:7px}.market-categories .section-heading,.market-providers .section-heading{margin-bottom:7px;padding-bottom:2px}.market-providers{padding-top:10px}.market-providers .market-listing{padding:12px 14px;gap:6px}.market-providers .market-listing .provider-description{min-height:0}.market-providers .provider-bottom{padding-top:6px}}
