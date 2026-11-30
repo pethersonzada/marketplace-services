@@ -18,3 +18,9 @@ Brand, Icon, SearchForm, CategoryGrid, ProviderCard, Skeleton, Timeline e Checko
 Os scripts Playwright originais continuam cobrindo as jornadas demo e PostgreSQL. O novo test:browser:ui percorre páginas em 360, 390, 768, 1024 e 1440 px, verifica overflow horizontal, menu e foco por teclado, contraste de pares de tokens (4,5:1) e salva capturas nos extremos de largura. O E2E do domínio verifica timeline e diálogo e usa cliente mobile e prestador desktop.
 
 Essa validação é automatizada e amostral. Não substitui auditoria WCAG AA completa com leitor de tela, avaliação manual de todos os estados ou ensaio em Safari/Firefox. Não há integração de pagamento ou disponibilidade pública em tempo real.
+
+## Revisão visual de novembro de 2026
+
+A Home passa a usar a mesma identidade das demais áreas, com Inter, índigo (#4338ca), fundo frio (#f5f7fb), texto azul escuro (#172238) e superfícies brancas. O hero possui busca e atalhos, seguido de categorias, prestadores e etapas de contratação. O catálogo, autenticação, perfil, solicitações, checkout e ajuda compartilham essa direção. Os tokens de status continuam semânticos. Os ajustes incrementais estão em src/styles/feira.css; a folha letreiro.css permanece histórica e não define a Home atual.
+
+Validação pendente: executar lint, testes, build e test:browser:ui, revisar as capturas em 360/390/1440 px e conferir os estados autenticados no ambiente descartável. Nenhuma alteração visual constitui validação de pagamentos ou disponibilidade real.
