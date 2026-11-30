@@ -1,25 +1,90 @@
 import assert from "node:assert/strict";
 import {mkdir} from "node:fs/promises";
 import {chromium} from "playwright";
-const browser=await chromium.launch(),base=process.env.API_BASE_URL||process.env.BASE_URL||"http://127.0.0.1:3000";
-const mode=process.env.MARKETPLACE_MODE==="database"?"database":"demo";
-await mkdir("/tmp/feira-review",{recursive:true});
-function luminance(hex){const c=hex.replace("#","").match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;}
-function contrast(a,b){const [hi,lo]=[luminance(a),luminance(b)].sort((a,b)=>b-a);return(hi+.05)/(lo+.05);}
-try{for(const viewport of [{width:1366,height:768},{width:390,height:844}]){
- const page=await browser.newPage({viewport,deviceScaleFactor:1,reducedMotion:"reduce"});
- await page.goto(base+"/home",{waitUntil:"networkidle"});await page.evaluate(()=>document.fonts.ready);
- const search=await page.getByRole("searchbox",{name:"Buscar prestadores"}).boundingBox(),cards=page.locator(".market-providers .provider-card");
- assert.ok(search&&search.y+search.height<viewport.height);assert.equal(await page.locator(".market-categories .category-card").count(),5);assert.equal(await cards.count(),3);
- assert.equal(await cards.locator(".status-badge,.tag,.provider-description,.provider-bottom,.listing-open").count(),0);
- const geometry=await page.evaluate(()=>{const h=document.querySelector("#market-title"),style=getComputedStyle(h),r=h.getBoundingClientRect(),sc=document.querySelector(".category-scroll"),s=getComputedStyle(document.body);return {lines:r.height/parseFloat(style.lineHeight),titleFits:[...h.children].every(x=>x.scrollWidth<=x.clientWidth+1),font:style.fontFamily,bodyFont:getComputedStyle(document.body).fontFamily,loaded:[...document.fonts].some(f=>/caveat/i.test(f.family)&&f.status==="loaded"),horizontal:document.documentElement.scrollWidth<=innerWidth+1,scroll:sc.scrollWidth>sc.clientWidth,toldo:getComputedStyle(document.querySelector(".environment-banner"),"::before").content,categoryToldo:getComputedStyle(document.querySelector(".category-card"),"::before").content,animation:getComputedStyle(document.querySelector(".letreiro-draw")).animationName,colors:["--letreiro-green","--letreiro-yellow","--letreiro-cream"].map(k=>s.getPropertyValue(k).trim())};});
- assert.ok(geometry.lines<=3.1&&geometry.titleFits,JSON.stringify(geometry));assert.ok(geometry.loaded&&geometry.font!==geometry.bodyFont,JSON.stringify(geometry));assert.ok(geometry.horizontal);assert.equal(geometry.toldo,"none");assert.equal(geometry.categoryToldo,"none");assert.equal(geometry.animation,"none");
- assert.ok(contrast(geometry.colors[0],geometry.colors[1])>=4.5);assert.ok(contrast(geometry.colors[0],geometry.colors[2])>=4.5);
- if(viewport.width===390){assert.ok(geometry.scroll);await page.getByText("Deslize para ver mais categorias").waitFor({state:"visible"});assert.equal(await page.locator(".market-providers .profile-card-container").evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(" ").length),1);}
- await page.screenshot({path:"/tmp/feira-review/"+mode+"-"+viewport.width+"x"+viewport.height+".png",fullPage:false,animations:"disabled"});
- const first=await cards.first().boundingBox(),third=await cards.nth(2).boundingBox();assert.ok(first&&first.y+first.height<=viewport.height,"Primeira ficha fora da tela: "+JSON.stringify(first));
- if(viewport.width===1366)assert.ok(third&&third.y+third.height<=viewport.height,"Terceira ficha fora da tela: "+JSON.stringify(third));
- console.log(mode+" "+viewport.width+"x"+viewport.height+" título "+geometry.lines+" linhas, fonte carregada, busca visível, contraste verde/amarelo="+contrast(geometry.colors[0],geometry.colors[1]).toFixed(2)+", verde/creme="+contrast(geometry.colors[0],geometry.colors[2]).toFixed(2));
- await page.emulateMedia({reducedMotion:"no-preference"});assert.equal(await page.locator(".letreiro-draw").evaluate(n=>getComputedStyle(n).animationName),"letreiro-pincelada");
- await page.close();
-}}finally{await browser.close();}
+
+const browser = await chromium.launch();
+const base = process.env.API_BASE_URL || process.env.BASE_URL || "http://127.0.0.1:3000";
+const mode = process.env.MARKETPLACE_MODE === "database" ? "database" : "demo";
+const output = "/tmp/feira-review";
+
+function luminance(hex) {
+  assert.match(hex, /^#[0-9a-f]{6}$/i);
+  const c = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255)
+    .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+  return c[0] * .2126 + c[1] * .7152 + c[2] * .0722;
+}
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((a, b) => b - a);
+  return (hi + .05) / (lo + .05);
+}
+await mkdir(output, {recursive: true});
+try {
+  for (const viewport of [{width: 1366, height: 768}, {width: 390, height: 844}]) {
+    const page = await browser.newPage({viewport, deviceScaleFactor: 1, reducedMotion: "reduce"});
+    try {
+      const response = await page.goto(base + "/home", {waitUntil: "networkidle"});
+      assert.equal(response.status(), 200);
+      await page.evaluate(() => document.fonts.ready);
+      const search = page.getByRole("searchbox", {name: "Buscar prestadores"});
+      const cards = page.locator(".market-providers .provider-card");
+      const categories = page.locator(".market-categories .category-card");
+      // Keep screenshots available even when a later assertion fails.
+      await page.screenshot({path: output + "/" + mode + "-" + viewport.width + "x" + viewport.height + ".png", fullPage: false, animations: "disabled"});
+      await page.screenshot({path: output + "/" + mode + "-" + viewport.width + "-full.png", fullPage: true, animations: "disabled"});
+      await search.waitFor({state: "visible"});
+      const bounds = await search.boundingBox();
+      assert.ok(bounds && bounds.y >= 0 && bounds.y + bounds.height <= viewport.height, "Busca fora da primeira tela");
+      assert.equal(await categories.count(), 8);
+      assert.equal(await cards.count(), 3);
+      assert.equal(await page.locator(".market-guide ol li").count(), 4);
+      assert.equal(await cards.locator(".status-badge,.tag,.provider-description,.provider-bottom,.listing-open").count(), 0);
+      const hrefs = await categories.evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
+      assert.equal(new Set(hrefs).size, hrefs.length);
+      for (const href of hrefs) assert.ok(new URL(href, base).searchParams.get("category"));
+      const geometry = await page.evaluate(() => {
+        const title = document.querySelector("#market-title");
+        const grid = document.querySelector(".market-categories .category-grid");
+        const scroll = document.querySelector(".category-scroll");
+        const providerGrid = document.querySelector(".market-providers .profile-card-container");
+        const tokens = getComputedStyle(document.documentElement);
+        return {
+          titleFits: title.scrollWidth <= title.clientWidth + 1,
+          font: getComputedStyle(title).fontFamily,
+          bodyFont: getComputedStyle(document.body).fontFamily,
+          interLoaded: [...document.fonts].some(f => /inter/i.test(f.family) && f.status === "loaded"),
+          horizontal: document.documentElement.scrollWidth <= innerWidth + 1,
+          categoryFits: scroll.scrollWidth <= scroll.clientWidth + 1,
+          categoryColumns: getComputedStyle(grid).gridTemplateColumns.split(" ").length,
+          providerColumns: getComputedStyle(providerGrid).gridTemplateColumns.split(" ").length,
+          motion: getComputedStyle(document.documentElement).scrollBehavior,
+          colors: ["--brand", "--brand-hover", "--brand-soft", "--surface", "--ink", "--muted", "--bg"].map(k => tokens.getPropertyValue(k).trim()),
+        };
+      });
+      assert.ok(geometry.titleFits && geometry.horizontal && geometry.categoryFits, JSON.stringify(geometry));
+      assert.ok(geometry.interLoaded && geometry.font === geometry.bodyFont, JSON.stringify(geometry));
+      assert.equal(geometry.categoryColumns, viewport.width === 390 ? 2 : 4);
+      assert.equal(geometry.providerColumns, viewport.width === 390 ? 1 : 3);
+      assert.equal(geometry.motion, "auto");
+      const [brand, hover, soft, surface, ink, muted, bg] = geometry.colors;
+      for (const [fg, background] of [[surface, brand], [hover, soft], [ink, surface], [muted, bg], ["#ffffff", "#302b83"], ["#e0e7ff", "#302b83"]]) {
+        assert.ok(contrast(fg, background) >= 4.5, "Contraste insuficiente: " + fg + " / " + background);
+      }
+      for (const card of await cards.all()) {
+        await card.scrollIntoViewIfNeeded();
+        assert.ok(await card.isVisible());
+        assert.ok(await card.locator(".listing-price").isVisible());
+      }
+      await categories.first().click();
+      await page.waitForURL(url => url.pathname === "/service-providers" && Boolean(url.searchParams.get("category")));
+      await page.goto(base + "/home");
+      await search.fill("informatica");
+      await page.getByRole("button", {name: "Buscar", exact: true}).click();
+      await page.waitForURL(url => url.pathname === "/service-providers" && url.searchParams.get("q") === "informatica");
+      console.log(mode + " " + viewport.width + "px: layout, categorias, prestadores, contraste e navegação aprovados.");
+    } finally {
+      await page.close();
+    }
+  }
+} finally {
+  await browser.close();
+}
