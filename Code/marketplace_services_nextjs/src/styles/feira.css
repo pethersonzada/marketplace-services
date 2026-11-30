@@ -1,0 +1,90 @@
+/* Feira leve: hierarquia por espaço, não por decoração. */
+:root{
+ --bg:#fafbf8;--surface:#fff;--surface-alt:#f0f3ef;--ink:#202a23;--muted:#526057;--border:#dce3db;
+ --brand:#28633b;--brand-hover:#194b2b;--brand-soft:#eaf3e9;--focus:#28633b;--market-paper:#fff;
+ --market-green:#28633b;--market-rust:#28633b;--market-ochre:#eab84b;--r-sm:8px;--r:10px;--r-lg:12px;--r-xl:12px;--shadow:none;--shadow-lg:0 8px 24px #202a2312;--max:1120px;
+}
+body{background:var(--bg)}
+h1,h2{letter-spacing:-.035em}
+.environment-banner{position:relative;padding:10px 12px 6px;background:var(--surface-alt);color:var(--muted);border:0;border-bottom:1px solid var(--border);font-size:12px;font-weight:500;letter-spacing:0}
+.environment-banner::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#eab84b 0 24px,#fafbf8 24px 48px)}
+.site-header,.site-footer{background:var(--surface);border-block:0;border-bottom:1px solid var(--border)}
+.site-footer{border-top:1px solid var(--border);border-bottom:0}
+.nav-inner,.market-header .nav-inner{max-width:1120px;padding-block:12px;min-height:68px}
+.brand-mark,.market-header .brand-mark{background:var(--brand);border-radius:8px}
+.nav-popover{border-radius:8px}
+input,select,textarea,.header-search input,.filter-form .search-control,.button-secondary,.btn-cancel,.database-secondary{border-color:#828f85}
+.tag{color:var(--brand-hover);background:var(--brand-soft)}
+.status-badge.neutral{background:var(--surface-alt);color:var(--muted)}
+.market-home{padding-block:0 48px;display:flex;flex-direction:column;gap:48px}
+.market-search{padding:40px 0 0}
+.market-search h1{font-size:clamp(2rem,3.2vw,2.8rem);margin:0 0 24px;line-height:1.12}
+.market-search .search-form{padding:8px 8px 8px 18px;gap:12px;border:1px solid #828f85;background:white;border-radius:10px}
+.market-search .search-control input{height:46px;font-size:15px}
+.market-search .search-form .all-buttons{min-height:46px;padding:12px 24px;border-radius:8px}
+.section-heading,.market-categories .section-heading,.market-providers .section-heading{border:0;padding:0;margin:0 0 16px;gap:16px;align-items:center}
+.market-categories h2,.market-providers h2{font-size:1.65rem}
+.market-categories .text-link,.market-providers .text-link{font-size:14px;color:var(--brand);font-weight:600;min-height:40px}
+.category-scroll{min-width:0;border-radius:6px}
+.category-grid,.market-categories .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.category-card,.market-categories .category-card{display:flex;align-items:center;flex-direction:row;justify-content:flex-start;gap:12px;min-height:56px;padding:6px 4px;background:transparent;border:0;border-radius:6px;box-shadow:none;overflow:visible;text-align:left}
+.category-card::before,.market-categories .category-card::before{content:none!important}
+.category-card:hover,.market-categories .category-card:hover{background:var(--brand-soft);transform:none}
+.category-card .category-icon,.market-categories .category-card .category-icon{width:32px;height:32px;background:transparent;color:var(--brand);border-radius:0}
+.category-card .category-icon svg,.market-categories .category-icon svg{width:24px;height:24px}
+.category-card .category-name,.market-categories .category-name{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.category-arrow,.market-categories .category-arrow{display:none}
+.scroll-hint{display:none}
+.market-providers{padding:0}
+.profile-card-container,.market-providers .profile-card-container{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.provider-link{border-radius:12px}
+.provider-card.market-listing,.market-providers .market-listing{display:flex;flex-direction:row;align-items:flex-start;gap:16px;padding:20px;background:white;border:1px solid var(--border);border-radius:12px;box-shadow:none;min-height:122px}
+.provider-link:hover .provider-card{transform:none;box-shadow:none;border-color:var(--brand);background:#fafff9}
+.market-listing .provider-avatar{width:48px;height:48px;border-radius:50%;background:var(--brand-soft);color:var(--brand-hover);font-size:17px}
+.listing-person{min-width:0;display:grid;gap:6px}
+.listing-person h3{font-size:16px;letter-spacing:-.025em;line-height:1.3}
+.listing-person .listing-service{font-size:14px;line-height:1.4;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+.listing-price{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.4}
+.how-section{margin:0;background:transparent;border:0}
+.market-guide{padding:0;border-top:1px solid var(--border);padding-top:24px}
+.market-guide h2{font-size:1.5rem}.market-guide li{border:0;padding:12px 16px 12px 0}
+.market-guide li svg{color:var(--brand)}.market-guide>p{margin-bottom:16px}
+.page-section{padding-block:48px 64px}
+.page-section>h1{margin-bottom:24px}
+.breadcrumb{margin-bottom:24px;color:var(--muted)}
+.filter-panel{padding:0;background:transparent;border:0;box-shadow:none;margin-bottom:24px}
+.filter-form{align-items:end;gap:16px;background:transparent}
+.filter-form .search-control{background:white;border-radius:8px;min-height:44px}
+.results-bar{margin:24px 0}
+.theme-hero{padding:0;background:transparent;border:0;gap:24px}
+.theme-hero>.category-icon{display:none}
+.profile-hero,.profile-section.surface,.profile-aside,.service-card,.database-panel,.provide-container,.request-panel,.checkout-card,.checkout-form-container,.order-summary-container,.help-product-card,.enterprise-card,.coupon-card{border:1px solid var(--border);border-radius:12px;background:white;box-shadow:none}
+.profile-hero{border:0;background:transparent;margin-bottom:40px;overflow:visible}
+.profile-header{padding:0;align-items:center;gap:20px}
+.profile-avatar{margin:0;border:0;width:80px;height:80px;border-radius:50%;background:var(--brand-soft);color:var(--brand-hover);box-shadow:none;font-size:30px}
+.profile-identity{padding:0}
+.profile-layout{gap:32px}
+.profile-section{margin-bottom:32px}
+.profile-section:not(.surface){padding:0}
+.profile-section.surface,.profile-aside{padding:24px}
+.profile-section .tag{background:transparent;color:var(--muted);padding:0}
+.auth-layout,.account-both-sides{display:flex;flex-direction:column;max-width:520px;width:calc(100% - 48px);margin:48px auto;min-height:0;overflow:visible;border:0;background:transparent;box-shadow:none;gap:24px}
+.auth-visual,.account-left-side{background:transparent;color:var(--ink);padding:0;display:flex;align-items:flex-start}
+.auth-visual .brand,.auth-visual .brand-sub,.auth-visual .brand:hover{color:var(--ink)}
+.auth-visual .brand-mark{background:var(--brand);border:0}
+.auth-main,.account-right-side{padding:32px;background:white;border:1px solid var(--border);border-radius:12px;display:block}
+.login-content{gap:16px}.login-content h1{font-size:2rem}.login-content p{color:var(--muted)}
+.request-panel,.database-panel,.provide-container{margin:48px auto;padding:32px}
+.auth-main .database-panel{border:0;margin:0;padding:0}
+.request-panel fieldset,.request-panel fieldset article,.request-list li,.dashboard-summary div,.booking-summary,.payment-methods .option,.help-container details,.form-tip{border-radius:8px}
+.request-list li{border:1px solid var(--border);background:white}
+.dashboard-summary div{background:var(--surface-alt);border:0}
+.timeline li{background:transparent;border-top:2px solid var(--border)}
+.timeline li[aria-current=step]{background:var(--brand-soft);border-top:2px solid var(--brand)}
+.timeline-dot,.checkout-steps li span{border-radius:50%}
+.booking-summary,.form-tip{border:0;background:var(--brand-soft);color:var(--brand-hover)}
+.empty-state{background:transparent;border:1px solid var(--border);border-radius:10px}
+.notice,[role=alert],.toast,.database-panel [role=status]:not(.skeleton),.provide-card [role=status]{border-radius:8px;border-left-width:1px}
+.skeleton span{background:var(--surface-alt)}
+@media(max-width:800px){.market-home{gap:32px;padding-bottom:32px}.market-search{padding-top:32px}.market-search h1{font-size:2.15rem}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.market-categories .category-grid{grid-template-columns:repeat(5,minmax(118px,1fr));min-width:660px;gap:12px}.category-scroll{overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;scrollbar-color:#a3b2a4 transparent}.market-categories .category-card{scroll-snap-align:start;flex-direction:column;justify-content:center;text-align:center;min-height:82px;gap:8px;padding:8px}.scroll-hint{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;margin-top:4px}.profile-card-container,.market-providers .profile-card-container{grid-template-columns:repeat(2,minmax(0,1fr))}.page-section{padding-block:32px 48px}.profile-hero{margin-bottom:32px}.profile-layout{gap:24px}}
+@media(max-width:480px){.market-header .nav-inner{min-height:62px;padding-block:10px}.environment-banner{font-size:11px}.market-search{padding-top:28px}.market-search h1{font-size:1.95rem;margin-bottom:20px}.market-search .search-form{padding:6px 6px 6px 10px;gap:5px}.market-search .search-control input{font-size:13px;padding:5px 2px}.market-search .search-form .all-buttons{padding:9px 13px;min-height:44px;font-size:13px}.market-categories h2,.market-providers h2{font-size:1.45rem}.market-categories .text-link,.market-providers .text-link{font-size:12px;max-width:none}.market-providers .section-heading,.market-categories .section-heading{margin-bottom:12px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.market-categories .category-grid{grid-template-columns:repeat(5,110px);min-width:598px;gap:12px}.market-categories .category-card .category-name{font-size:13px}.profile-card-container,.market-providers .profile-card-container{grid-template-columns:1fr;gap:12px}.provider-card.market-listing,.market-providers .market-listing{padding:16px;gap:14px;min-height:104px}.market-listing .provider-avatar{width:44px;height:44px}.listing-person{gap:4px}.listing-price{font-size:17px}.market-guide li{border:0;padding:10px 0}.market-guide{padding-top:24px}.profile-header{gap:12px}.profile-identity{flex-basis:auto}.profile-avatar{width:64px;height:64px;margin:0}.profile-section.surface,.profile-aside{padding:20px}.auth-layout,.account-both-sides{margin:32px auto;width:calc(100% - 24px)}.auth-main,.account-right-side{padding:24px}.request-panel,.database-panel,.provide-container{margin:32px auto;padding:20px}.auth-main .database-panel{margin:0;padding:0}}

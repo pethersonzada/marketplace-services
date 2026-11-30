@@ -1,2 +1,2 @@
-import Brand from "../ui/Brand";import Icon from "../ui/Icon";
-export default function AuthVisual(){return <aside className="auth-visual"><Brand/><div className="auth-copy"><span className="eyebrow">SEU ESPAÇO DE SERVIÇOS</span><h2>Menos etapas.<br/>Mais clareza.</h2><p>Do primeiro orçamento à avaliação, tudo em uma experiência organizada.</p></div><div className="auth-benefits">{[["message","Orçamentos em um só lugar"],["calendar","Acompanhamento de agendamentos"],["shield","Acesso por perfil de usuário"]].map(([icon,label])=><span key={label}><Icon name={icon}/>{label}</span>)}</div></aside>;}
+import Brand from "../ui/Brand";
+export default function AuthVisual(){return <aside className="auth-visual"><Brand/></aside>;}
