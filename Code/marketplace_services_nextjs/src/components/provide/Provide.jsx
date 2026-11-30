@@ -19,7 +19,7 @@ export default function ProvidePage() {
   return (
     <div className="provide-container">
       {error && <div role="alert" className="form-error-overlay">{error}</div>}
-      <span className="eyebrow">ESPAÇO DO PRESTADOR · DEMONSTRAÇÃO</span><h1 className="provide-title">Simular cadastro de serviço</h1>
+      <h1 className="provide-title">Simular cadastro de serviço</h1>
       <p className="provide-subtitle">Use somente informações fictícias. Nada será publicado ou salvo.</p>
       <form className="provide-card" onSubmit={submit}>
         <div className="provide-field">

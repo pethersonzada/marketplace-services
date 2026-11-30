@@ -39,7 +39,7 @@ export default function RealProvide({ categories }) {
   }
   return (
     <main className="database-panel">
-      <span className="eyebrow">ESPAÇO DO PRESTADOR</span><h1>Publicar serviço</h1><p>Apresente sua especialidade com uma descrição clara, preço base e duração estimada.</p><div className="form-tip"><Icon name="briefcase"/><span>Os serviços publicados aparecem no catálogo e podem receber solicitações de orçamento.</span></div>
+      <h1>Publicar serviço</h1><p>Apresente sua especialidade com uma descrição clara, preço base e duração estimada.</p><div className="form-tip"><Icon name="briefcase"/><span>Os serviços publicados aparecem no catálogo e podem receber solicitações de orçamento.</span></div>
       {error && <p role="alert">{error}</p>}
       {user === undefined ? <Skeleton label="Consultando sessão…"/> : !user ? <p><Link href="/login">Entre ou cadastre-se</Link> como prestador para publicar.</p> : user.role !== "PROVIDER" ? <p>Somente contas de prestador podem publicar serviços.</p> : (
         <form className="database-form" onSubmit={submit} aria-busy={busy}>

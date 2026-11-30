@@ -27,7 +27,7 @@ export default function RealAccount() {
     finally { setBusy(false); }
   }
   return (
-    <main className="auth-layout"><AuthVisual/><section className="auth-main"><div className="database-panel"><span className="eyebrow">SUA CONTA</span>
+    <main className="auth-layout"><AuthVisual/><section className="auth-main"><div className="database-panel">
       <h1>{register ? "Criar conta" : "Entrar"}</h1>
       <p>{register ? "Escolha seu perfil e comece a usar a plataforma." : "Acesse suas solicitações e serviços."}</p><p className="notice">Ambiente de desenvolvimento. Use dados de teste.</p>
       <form className="database-form" onSubmit={submit} aria-busy={busy}>
