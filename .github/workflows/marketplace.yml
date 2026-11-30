@@ -1,7 +1,7 @@
 name: Verificação do Marketplace
 on:
   push:
-    branches: [main, revisao-visual]
+    branches: [main, revisao-visual, revisao-feira-marketplace]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -39,9 +39,18 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/home >/dev/null; then break; fi
             sleep 1
           done
+          BASE_URL=http://127.0.0.1:3000 node scripts/browser-feiraview.mjs
           BASE_URL=http://127.0.0.1:3000 npm run test:browser
           BASE_URL=http://127.0.0.1:3000 node scripts/browser-demo-journey.mjs
           BASE_URL=http://127.0.0.1:3000 npm run test:browser:ui
+      - name: Publicar primeira tela da feira demo
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feira-demo
+          path: /tmp/feira-review
+          if-no-files-found: error
+          retention-days: 14
       - name: Publicar capturas do modo demo
         if: always()
         uses: actions/upload-artifact@v4
@@ -93,11 +102,20 @@ jobs:
             if curl -fsS http://127.0.0.1:3000/api/services >/dev/null; then break; fi
             sleep 1
           done
+          node scripts/browser-feiraview.mjs
           node scripts/capture-portfolio.mjs
           npm run test:api
           npm run test:browser:db
           npm run test:browser:domain
           npm run test:browser:ui
+      - name: Publicar primeira tela da feira database
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feira-database
+          path: /tmp/feira-review
+          if-no-files-found: error
+          retention-days: 14
       - name: Publicar capturas do modo database
         if: always()
         uses: actions/upload-artifact@v4

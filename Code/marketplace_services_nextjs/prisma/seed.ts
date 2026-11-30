@@ -26,7 +26,7 @@ async function seed() {
     ];
     for (const item of examples) {
       const user = await db.user.upsert({ where: { email: item.slug + "@example.invalid" }, update: {}, create: { email: item.slug + "@example.invalid", displayName: item.name, role: "PROVIDER", passwordHash: await hashPassword(password) } });
-      const profile = await db.providerProfile.upsert({ where: { userId: user.id }, update: {}, create: { userId: user.id, slug: item.slug, profession: item.profession, bio: "Registro fictício de desenvolvimento." } });
+      const profile = await db.providerProfile.upsert({ where: { userId: user.id }, update: { bio: item.description+" Perfil fictício de demonstração." }, create: { userId: user.id, slug: item.slug, profession: item.profession, bio: item.description+" Perfil fictício de demonstração." } });
       const category = await db.category.findUniqueOrThrow({ where: { slug: item.category } });
       const data = { categoryId: category.id, description: item.description, priceCents: item.priceCents, durationMinutes: item.durationMinutes, active: true };
       await db.service.upsert({ where: { providerId_title: { providerId: profile.id, title: item.title } }, update: data, create: { providerId: profile.id, title: item.title, ...data } });

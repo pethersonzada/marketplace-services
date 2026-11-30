@@ -23,8 +23,8 @@ try {
     await page.goto(base + "/category");
     await page.getByRole("link", { name: "Saúde e bem-estar" }).click();
     await page.getByRole("link", { name: /Rita Torres/ }).waitFor();
-    await page.getByRole("link", { name: /Johnny Bravo/ }).waitFor();
-    assert.equal(await page.getByRole("link", { name: /Walter White/ }).count(), 0);
+    await page.getByRole("link", { name: /Davi Montel/ }).waitFor();
+    assert.equal(await page.getByRole("link", { name: /Caio Nogueiral/ }).count(), 0);
     await page.goto(base + "/cleaning-and-care");
     await page.getByRole("link", { name: "Ver prestadores da categoria" }).click();
     await page.getByText("Nenhum prestador encontrado.", { exact: false }).waitFor();

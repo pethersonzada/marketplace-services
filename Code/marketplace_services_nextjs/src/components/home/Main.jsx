@@ -1,4 +1,2 @@
-import Link from "next/link";
 import SearchForm from "../service-providers/SearchForm";
-import MarketSign from "./MarketSign";
-export default function Main({databaseMode=false}) { return <section className="hero shell"><div className="hero-content"><span className="eyebrow"><span className="tiny-dot"/> SERVIÇOS, SEM COMPLICAÇÃO</span><h1>Encontre o profissional <span>certo para você.</span></h1><p>{databaseMode?"Explore serviços publicados, solicite orçamentos e acompanhe cada etapa em um só lugar.":"Explore profissionais de exemplo e conheça a experiência de solicitar um serviço."}</p><SearchForm/><div className="hero-suggestions"><span>Explore:</span><Link href="/service-providers?category=informatica">Informática</Link><Link href="/service-providers?category=reformas">Reformas</Link><Link href="/service-providers?category=limpeza">Limpeza</Link></div></div><div className="hero-art" aria-hidden="true"><MarketSign/></div></section>; }
+export default function Main(){return <section className="shell market-search" aria-labelledby="market-title"><h1 id="market-title">Encontre serviços para o dia a dia</h1><SearchForm/></section>;}

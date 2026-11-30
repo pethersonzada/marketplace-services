@@ -38,6 +38,7 @@ try{
    await page.keyboard.press("Tab");assert.equal(await page.evaluate(()=>document.activeElement.textContent.trim()),"Pular para o conteúdo");
    await page.keyboard.press("Enter");assert.equal(await page.evaluate(()=>document.activeElement.id),"page-content");
    const menu=page.getByLabel("Mais opções de navegação");await menu.focus();await page.keyboard.press("Enter");await page.getByRole("link",{name:"Explorar catálogo",exact:true}).waitFor({state:"visible"});await page.keyboard.press("Enter");
+   await page.goto(base+"/category");
    await page.getByRole("searchbox",{name:"Busca rápida no catálogo"}).fill("informatica");await page.getByRole("button",{name:"Pesquisar no catálogo"}).click();await page.waitForURL(url=>url.searchParams.get("q")==="informatica");
    for(const route of routes){
     await checkPage(page,route,width);
