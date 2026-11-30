@@ -1,0 +1,59 @@
+/* Identidade experimental exclusivamente na Home. Arte vetorial original. */
+body:has(.letreiro-home){--letreiro-green:#084b35;--letreiro-yellow:#f6cf45;--letreiro-cream:#fff9e9;background:var(--letreiro-cream)}
+html:has(.letreiro-home){scroll-behavior:auto}
+body:has(.letreiro-home) .environment-banner{background:var(--letreiro-cream);color:var(--letreiro-green);padding:7px 12px;border-color:#084b3533}
+body:has(.letreiro-home) .environment-banner::before{content:none}
+#page-content:has(>.letreiro-home)>.market-header{background:var(--letreiro-green);color:var(--letreiro-cream);border:0}
+#page-content:has(>.letreiro-home)>.market-header .nav-inner{min-height:66px}
+#page-content:has(>.letreiro-home)>.market-header .brand{color:var(--letreiro-cream)}
+#page-content:has(>.letreiro-home)>.market-header .brand-mark{background:var(--letreiro-yellow);color:var(--letreiro-green);border-radius:6px}
+#page-content:has(>.letreiro-home)>.market-header .brand-sub{color:var(--letreiro-yellow)}
+#page-content:has(>.letreiro-home)>.market-header .nav-links a:hover{color:var(--letreiro-yellow)}
+#page-content:has(>.letreiro-home)>.market-header .nav-account .all-buttons{background:var(--letreiro-cream);color:var(--letreiro-green);border-radius:6px}
+#page-content:has(>.letreiro-home)>.market-header .nav-account .all-buttons:hover{background:var(--letreiro-yellow)}
+#page-content:has(>.letreiro-home)>.market-header .nav-popover{background:var(--letreiro-cream);color:var(--letreiro-green)}
+#page-content:has(>.letreiro-home)>.market-header :focus-visible{outline-color:var(--letreiro-yellow)}
+.letreiro-home{--brand:var(--letreiro-green);--brand-hover:#063c2b;--brand-soft:#084b3510;--ink:var(--letreiro-green);--muted:#36594a;--focus:var(--letreiro-green);--border:#084b3533;gap:32px;padding-bottom:48px}
+.letreiro-home *{transition:none;animation:none}
+.letreiro-home h1,.letreiro-home h2{font-family:var(--font-letreiro),Georgia,serif;font-weight:400;letter-spacing:0}
+.letreiro-home .market-search{padding:24px 0 0}
+.letreiro-board{background:var(--letreiro-green);color:var(--letreiro-cream);position:relative;isolation:isolate;overflow:hidden;padding:21px 40px 34px;border-radius:8px}
+.letreiro-copy{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.letreiro-home .market-search h1{font-size:clamp(3.1rem,5.9vw,5.2rem);line-height:.92;letter-spacing:.005em;color:var(--letreiro-cream);text-align:center;margin:0 0 18px;text-transform:uppercase}
+.letreiro-home .market-search h1 span{display:block;white-space:nowrap}
+.letreiro-corner{position:absolute;left:0;top:0;color:var(--letreiro-yellow);width:116px;height:72px;z-index:-1}
+.letreiro-rays{position:absolute;width:70px;height:72px;left:-83px;top:27%;color:var(--letreiro-yellow)}
+.letreiro-rays.right{left:auto;right:-83px;transform:scaleX(-1)}
+.letreiro-swipe{position:absolute;bottom:-2px;left:0;width:100%;height:32px;color:var(--letreiro-yellow);pointer-events:none;z-index:-1}
+.letreiro-home .letreiro-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:letreiro-pincelada .85s ease-out both}
+@keyframes letreiro-pincelada{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.letreiro-home .market-search .search-form{max-width:700px;margin:auto;background:var(--letreiro-cream);border:0;border-radius:99px;padding:5px 5px 5px 17px;gap:10px;box-shadow:none}
+.letreiro-home .market-search .search-control{color:var(--letreiro-green)}
+.letreiro-home .market-search .search-control input{color:var(--letreiro-green);background:transparent;font-size:15px}
+.letreiro-home .market-search input::placeholder{color:#36594a}
+.letreiro-home .market-search .search-form .all-buttons{background:var(--letreiro-yellow);color:var(--letreiro-green);border-radius:99px;padding:10px 25px;font-weight:750}
+.letreiro-home .market-search .search-form .all-buttons:hover{background:var(--letreiro-cream);border-color:var(--letreiro-green)}
+.letreiro-home .market-categories h2,.letreiro-home .market-providers h2,.letreiro-home .market-guide h2{font-size:2.35rem;line-height:1;position:relative;width:fit-content;padding-bottom:5px}
+.letreiro-home .market-categories h2:after,.letreiro-home .market-providers h2:after,.letreiro-home .market-guide h2:after{content:"";position:absolute;left:0;bottom:0;width:84%;height:4px;background:var(--letreiro-yellow);clip-path:polygon(0 35%,100% 0,97% 75%,3% 100%)}
+.letreiro-home .section-heading{margin-bottom:12px}
+.letreiro-home .text-link{color:var(--letreiro-green)}
+.letreiro-home .market-categories .category-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.letreiro-home .market-categories .category-card{min-height:92px;flex-direction:column;justify-content:center;gap:7px;padding:4px 8px;text-align:center;border-radius:0;border:0}
+.letreiro-home .market-categories .category-card+.category-card{border-left:1px solid #084b3555}
+.letreiro-home .market-categories .category-card .category-icon{width:48px;height:48px;color:var(--letreiro-green)}
+.letreiro-home .market-categories .category-card .category-icon svg{width:44px;height:44px}
+.letreiro-home .market-categories .category-card .category-name{font-size:14px;font-weight:650;color:var(--letreiro-green)}
+.letreiro-home .market-categories .category-card:hover{background:#084b3509}
+.letreiro-home .market-providers .profile-card-container{gap:12px}
+.letreiro-home .market-providers .provider-card.market-listing{background:transparent;border:1px solid #084b3580;border-radius:9px;min-height:130px;padding:16px;gap:14px}
+.letreiro-home .market-listing .provider-avatar{background:var(--letreiro-green);color:var(--letreiro-cream);width:48px;height:48px;border-radius:50%;font-size:16px}
+.letreiro-home .listing-person{gap:5px}
+.letreiro-home .listing-person h3{font-size:16px;color:var(--letreiro-green)}
+.letreiro-home .listing-service{color:#36594a}
+.letreiro-home .listing-price{width:fit-content;max-width:100%;padding:4px 13px;background:var(--letreiro-yellow);color:var(--letreiro-green);border-radius:3px;clip-path:polygon(0 13%,5% 3%,20% 7%,72% 0,100% 7%,97% 84%,88% 96%,30% 100%,2% 91%);font-size:17px}
+.letreiro-home .provider-link:hover .provider-card{background:#084b3508;border-color:var(--letreiro-green)}
+.letreiro-home .market-guide{border-top:1px solid var(--border)}
+@media(min-width:801px){.letreiro-home{gap:29px}.letreiro-home .market-categories .category-grid{min-width:0}.letreiro-home .scroll-hint{display:none}}
+@media(max-width:800px){.letreiro-home{gap:28px;padding-bottom:32px}.letreiro-home .market-search{padding-top:16px}.letreiro-board{padding:28px 22px 32px}.letreiro-home .market-search h1{font-size:clamp(2.7rem,7.4vw,4.1rem);margin-bottom:20px}.letreiro-rays{display:none}.letreiro-home .market-categories .category-grid{grid-template-columns:repeat(5,112px);min-width:560px}.letreiro-home .market-categories .category-card{min-height:82px}.letreiro-home .market-categories .category-card .category-name{font-size:13px}.letreiro-home .category-scroll{padding:2px 0 9px}.letreiro-home .scroll-hint{margin-top:3px;font-size:11px;color:#36594a}}
+@media(max-width:480px){#page-content:has(>.letreiro-home)>.market-header .nav-inner{min-height:58px}.letreiro-home .market-search{padding-top:12px}.letreiro-board{padding:22px 12px 30px;border-radius:6px}.letreiro-corner{width:64px;height:43px}.letreiro-swipe{height:20px}.letreiro-home .market-search h1{text-transform:none;font-size:clamp(2.5rem,11vw,3.05rem);line-height:.98;margin:0 0 20px}.letreiro-home .market-search .search-form{padding:4px 4px 4px 10px;gap:4px}.letreiro-home .market-search .search-control input{font-size:12px;height:42px}.letreiro-home .market-search .search-form .all-buttons{font-size:13px;min-height:42px;padding:8px 13px}.letreiro-home .market-categories h2,.letreiro-home .market-providers h2,.letreiro-home .market-guide h2{font-size:1.95rem}.letreiro-home .section-heading{margin-bottom:10px;gap:8px}.letreiro-home .market-categories .text-link,.letreiro-home .market-providers .text-link{font-size:12px}.letreiro-home .market-providers .profile-card-container{gap:0}.letreiro-home .market-providers .provider-card.market-listing{border:0;border-bottom:1px solid #084b3533;border-radius:0;min-height:98px;padding:12px 2px;gap:10px;align-items:center}.letreiro-home .market-listing .provider-avatar{width:43px;height:43px;border-radius:6px;font-size:15px}.letreiro-home .listing-person{flex:1;grid-template-columns:minmax(0,1fr) auto;gap:4px 9px}.letreiro-home .listing-person h3{grid-column:1;font-size:14px}.letreiro-home .listing-person .listing-service{grid-column:1;font-size:12px}.letreiro-home .listing-price{grid-column:2;grid-row:1/3;align-self:center;font-size:14px;padding:5px 8px;max-width:106px;overflow-wrap:anywhere}.letreiro-home .market-guide{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.letreiro-home .letreiro-draw{animation:none!important;stroke-dashoffset:0}}

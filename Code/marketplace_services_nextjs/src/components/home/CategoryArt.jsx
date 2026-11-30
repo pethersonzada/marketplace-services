@@ -1,0 +1,16 @@
+// Pictogramas originais preenchidos. Sem fontes de ícones ou arquivos externos.
+const art={
+ informatica:<><rect x="9" y="8" width="46" height="32" rx="4" fill="currentColor"/><rect x="14" y="13" width="36" height="22" rx="1" fill="var(--letreiro-cream)"/><path d="M8 43H56L62 51Q62 54 57 54H7Q2 54 2 51Z" fill="currentColor"/><path d="M25 47H39V50H25Z" fill="var(--letreiro-cream)"/><path d="M18 17H30V20H18ZM18 23H42V26H18Z" fill="var(--letreiro-yellow)"/></>,
+ reformas:<><path d="M4 29 32 5 60 29 54 36 49 32V58H15V32L10 36Z" fill="currentColor"/><path d="M27 42H37V58H27Z" fill="var(--letreiro-cream)"/><path d="M20 30H29V38H20ZM36 30H45V38H36Z" fill="var(--letreiro-yellow)"/></>,
+ limpeza:<><path d="M28 5H35V35H28Z" fill="currentColor"/><path d="M18 29H45L51 57H12Z" fill="currentColor"/><path d="M19 45H23V57H19ZM30 45H34V57H30ZM41 45H45V57H41Z" fill="var(--letreiro-cream)"/><path d="M51 8 53 15 60 17 53 19 51 26 49 19 42 17 49 15Z" fill="var(--letreiro-yellow)"/></>,
+ festas:<><path d="M8 56 19 20 45 46Z" fill="currentColor"/><path d="M14 37 22 30 34 42 19 48Z" fill="var(--letreiro-yellow)"/><circle cx="42" cy="15" r="6" fill="currentColor"/><circle cx="53" cy="32" r="4" fill="currentColor"/><path d="M23 5H29V15H23ZM49 4 55 7 51 16 45 13ZM59 18 63 23 54 28 51 23Z" fill="var(--letreiro-yellow)"/></>,
+ saude:<><path d="M32 57 8 34C-9 14 16-2 32 15 48-2 73 14 56 34Z" fill="currentColor"/><path d="M28 20H36V31H47V39H36V50H28V39H17V31H28Z" fill="var(--letreiro-cream)"/></>,
+ quimica:<><path d="M23 6H41V12H38V27L56 50Q59 58 50 58H14Q5 58 8 50L26 27V12H23Z" fill="currentColor"/><path d="M18 46 26 35H38L46 46 50 53H14Z" fill="var(--letreiro-yellow)"/><circle cx="31" cy="43" r="3" fill="var(--letreiro-cream)"/></>,
+ aulas:<><path d="M5 10Q20 7 30 17V56Q19 46 5 49ZM59 10Q44 7 34 17V56Q45 46 59 49Z" fill="currentColor"/><path d="M12 22H24V26H12ZM40 22H52V26H40Z" fill="var(--letreiro-yellow)"/></>,
+ design:<><path d="M53 6 59 12 31 40 24 33Z" fill="currentColor"/><path d="M24 37Q10 34 8 48L4 58 17 54Q32 54 28 42Z" fill="currentColor"/><circle cx="16" cy="14" r="7" fill="var(--letreiro-yellow)"/></>,
+ automotivo:<><path d="M9 27 16 12H48L55 27 60 33V49H4V33Z" fill="currentColor"/><path d="M17 18H47L51 27H13Z" fill="var(--letreiro-cream)"/><circle cx="15" cy="48" r="8" fill="currentColor"/><circle cx="49" cy="48" r="8" fill="currentColor"/><path d="M9 34H20V39H9ZM44 34H55V39H44Z" fill="var(--letreiro-yellow)"/></>,
+ animais:<><ellipse cx="16" cy="18" rx="8" ry="10" fill="currentColor"/><ellipse cx="32" cy="11" rx="8" ry="10" fill="currentColor"/><ellipse cx="48" cy="18" rx="8" ry="10" fill="currentColor"/><path d="M32 27Q15 28 10 42T19 58L32 52 45 58Q61 56 54 42T32 27Z" fill="currentColor"/></>,
+ culinaria:<><path d="M8 24Q1 10 16 7Q24 0 32 8 42 0 50 7 63 10 56 24L50 41H14Z" fill="currentColor"/><rect x="14" y="45" width="36" height="11" rx="2" fill="currentColor"/></>,
+ juridico:<><path d="M29 8H35V48H51V56H13V48H29ZM9 16H55V22H9Z" fill="currentColor"/><path d="M12 22 2 40H22ZM52 22 42 40H62Z" fill="currentColor"/></>
+};
+export default function CategoryArt({slug}){return <svg className="letreiro-pictogram" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true" focusable="false">{art[slug]||<rect x="10" y="10" width="44" height="44" rx="8" fill="currentColor"/>}</svg>;}

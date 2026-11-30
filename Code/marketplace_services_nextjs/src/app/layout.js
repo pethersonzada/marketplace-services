@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import "../styles/global.css";
 import "../styles/feira.css";
+import "../styles/letreiro.css";
 import {siteMetadata} from "@/lib/site-metadata";
 import { isDatabaseMode } from "@/lib/mode";
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
