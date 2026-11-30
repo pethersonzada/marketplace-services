@@ -18,6 +18,7 @@ try {
   await page.getByLabel("Profissão").fill("Técnica de informática");
   await page.getByRole("button", { name: "Cadastrar" }).click();
   await page.waitForURL("**/home");
+  await page.getByLabel("Mais opções de navegação").click();
   await page.getByRole("link", { name: "Quero Prestar Serviços" }).click();
   await page.getByLabel("Título do serviço").fill(service);
   await page.getByLabel("Categoria").selectOption("informatica");
